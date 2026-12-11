@@ -10,4 +10,13 @@ async function login(req, res) {
     res.status(200).json(result);
 }
 
-module.exports = { register, login };
+function me(req, res) {
+    res.status(200).json({
+        _id: req.user._id,
+        username: req.user.username,
+        email: req.user.email,
+        role: req.user.role
+    });
+}
+
+module.exports = { register, login, me };
