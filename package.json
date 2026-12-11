@@ -23,6 +23,7 @@
   "homepage": "https://github.com/bodio237/vinyl-market#readme",
   "dependencies": {
     "express": "^5.3.0",
-    "mongoose": "^9.13.4"
+    "mongoose": "^9.13.4",
+    "multer": "^2.5.0"
   }
 }
