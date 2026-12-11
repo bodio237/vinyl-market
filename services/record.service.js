@@ -1,6 +1,7 @@
 ﻿const mongoose = require('mongoose');
 const Record = require('../models/Record');
 const { HttpError } = require('../middlewares/errors');
+const buildFilters = require('./record.filters');
 
 const conditions = ['M', 'NM', 'VG+', 'VG', 'G'];
 const publicFields = '-offers -acceptedOfferId -__v -isHidden';
@@ -95,32 +96,18 @@ function checkSeller(sellerId) {
 }
 
 async function list(filters = {}) {
-    const query = { isHidden: false };
+    const { query, sort, page, limit, skip } = buildFilters(filters);
 
-    if (filters.genre !== undefined) {
-        if (typeof filters.genre !== 'string' || !filters.genre.trim()) {
-            throw new HttpError(400, 'Invalid genre');
-        }
+    const [records, total] = await Promise.all([
+        Record.find(query)
+            .select(publicFields)
+            .sort(sort)
+            .skip(skip)
+            .limit(limit),
+        Record.countDocuments(query)
+    ]);
 
-        const genre = filters.genre.trim()
-            .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-        query.genre = new RegExp(`^${genre}$`, 'i');
-    }
-
-    if (filters.maxPrice !== undefined) {
-        const price = Number(filters.maxPrice);
-
-        if (typeof filters.maxPrice !== 'string' ||
-            !filters.maxPrice.trim() ||
-            !Number.isFinite(price) || price < 0) {
-            throw new HttpError(400, 'Invalid maximum price');
-        }
-
-        query.price = { $lte: price };
-    }
-
-    return Record.find(query).select(publicFields);
+    return { records, total, page, limit };
 }
 
 async function getOne(id) {

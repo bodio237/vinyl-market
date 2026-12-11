@@ -1,7 +1,16 @@
 ﻿const service = require('../services/record.service');
 
 async function list(req, res) {
-    res.status(200).json(await service.list(req.query));
+    const result = await service.list(req.query);
+
+    res.set('X-Total-Count', String(result.total));
+    res.set('X-Page', String(result.page));
+    res.set('X-Limit', String(result.limit));
+    res.set('X-Total-Pages', String(
+        Math.ceil(result.total / result.limit)
+    ));
+
+    res.status(200).json(result.records);
 }
 
 async function getOne(req, res) {
