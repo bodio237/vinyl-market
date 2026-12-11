@@ -1,0 +1,9 @@
+node_modules
+.git
+.env
+.env.*
+.npmrc
+uploads
+coverage
+npm-debug.log*
+.vscode

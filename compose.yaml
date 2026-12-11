@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      MONGO_URL: mongodb://mongo:27017/vinylmarket
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  mongo_data:
+  uploads_data:
