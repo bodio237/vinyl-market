@@ -1,0 +1,26 @@
+{
+  "name": "vinyl-market",
+  "version": "1.0.0",
+  "description": "Vinyl marketplace REST API built with Node.js, Express and MongoDB",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node --watch --env-file=.env server.js",
+    "start": "node --env-file=.env server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bodio237/vinyl-market.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/bodio237/vinyl-market/issues"
+  },
+  "homepage": "https://github.com/bodio237/vinyl-market#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
