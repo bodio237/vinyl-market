@@ -69,4 +69,13 @@ const recordSchema = new mongoose.Schema({
     timestamps: true
 });
 
+recordSchema.index({
+    title: 'text',
+    artist: 'text',
+    description: 'text'
+}, {
+    name: 'record_text',
+    default_language: 'none'
+});
+
 module.exports = mongoose.model('Record', recordSchema);

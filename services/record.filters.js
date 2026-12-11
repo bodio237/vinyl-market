@@ -47,6 +47,14 @@ function buildFilters(filters = {}) {
         query.genre = new RegExp(`^${escapeRegex(genre)}$`, 'i');
     }
 
+    if (filters.search !== undefined &&
+        filters.fullText !== undefined) {
+        throw new HttpError(
+            400,
+            'Use either search or fullText'
+        );
+    }
+
     if (filters.search !== undefined) {
         const search = readString(filters.search, 'search');
 
@@ -60,6 +68,19 @@ function buildFilters(filters = {}) {
             { title: regex },
             { artist: regex }
         ];
+    }
+
+    if (filters.fullText !== undefined) {
+        const search = readString(
+            filters.fullText,
+            'fullText'
+        );
+
+        if (search.length > 100) {
+            throw new HttpError(400, 'Search is too long');
+        }
+
+        query.$text = { $search: search };
     }
 
     if (filters.condition !== undefined) {

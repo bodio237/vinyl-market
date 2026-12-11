@@ -1,6 +1,7 @@
 ﻿const http = require('node:http');
 const app = require('./app');
 const connectDB = require('./config/database');
+const Record = require('./models/Record');
 
 const PORT = process.env.PORT || 3000;
 const server = http.createServer(app);
@@ -8,6 +9,9 @@ const server = http.createServer(app);
 async function start() {
     try {
         await connectDB();
+        await Record.init();
+
+        console.log('Record indexes ready');
 
         server.listen(PORT, () => {
             console.log(`VinylMarket API running on http://localhost:${PORT}`);
