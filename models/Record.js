@@ -1,63 +1,72 @@
-﻿const records = [
-    {
-        id: 1,
-        title: 'Thriller',
-        artist: 'Michael Jackson',
-        genre: 'Pop',
-        year: 1982,
-        condition: 'VG+',
-        price: 30,
-        status: 'for_sale'
+﻿const mongoose = require('mongoose');
+const offerSchema = require('./Offer');
+
+const recordSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        required: true,
+        trim: true
     },
-    {
-        id: 2,
-        title: 'Kind of Blue',
-        artist: 'Miles Davis',
-        genre: 'Jazz',
-        year: 1959,
-        condition: 'NM',
-        price: 45,
-        status: 'for_sale'
+    artist: {
+        type: String,
+        required: true,
+        trim: true,
+        index: true
+    },
+    genre: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    year: {
+        type: Number,
+        min: 1900,
+        max: new Date().getFullYear(),
+        validate: Number.isInteger
+    },
+    condition: {
+        type: String,
+        enum: ['M', 'NM', 'VG+', 'VG', 'G'],
+        required: true
+    },
+    price: {
+        type: Number,
+        required: true,
+        min: 0.01
+    },
+    description: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    coverImage: {
+        type: String,
+        default: null
+    },
+    seller: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
+    },
+    status: {
+        type: String,
+        enum: ['for_sale', 'sold'],
+        default: 'for_sale'
+    },
+    offers: {
+        type: [offerSchema],
+        default: []
+    },
+    acceptedOfferId: {
+        type: mongoose.Schema.Types.ObjectId,
+        default: null
+    },
+    isHidden: {
+        type: Boolean,
+        default: false
     }
-];
+}, {
+    timestamps: true
+});
 
-let nextId = 3;
-
-function findAll() {
-    return records;
-}
-
-function findById(id) {
-    return records.find(r => r.id === Number(id));
-}
-
-function create(data) {
-    const record = {
-        ...data,
-        id: nextId++,
-        status: 'for_sale'
-    };
-
-    records.push(record);
-    return record;
-}
-
-function update(id, data) {
-    const record = findById(id);
-
-    if (!record) return null;
-
-    Object.assign(record, data);
-    return record;
-}
-
-function remove(id) {
-    const index = records.findIndex(r => r.id === Number(id));
-
-    if (index === -1) return false;
-
-    records.splice(index, 1);
-    return true;
-}
-
-module.exports = { findAll, findById, create, update, remove };
+module.exports = mongoose.model('Record', recordSchema);

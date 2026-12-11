@@ -1,7 +1,9 @@
-﻿const Record = require('../models/Record');
+﻿const mongoose = require('mongoose');
+const Record = require('../models/Record');
 const { HttpError } = require('../middlewares/errors');
 
 const conditions = ['M', 'NM', 'VG+', 'VG', 'G'];
+const publicFields = '-offers -acceptedOfferId -__v -isHidden';
 
 function validate(data, partial = false) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -38,7 +40,9 @@ function validate(data, partial = false) {
 
     if (data.price !== undefined) {
         if (typeof data.price !== 'number' ||
-            !Number.isFinite(data.price) || data.price <= 0) {
+            !Number.isFinite(data.price) ||
+            data.price < 0.01 ||
+            Math.abs(data.price * 100 - Math.round(data.price * 100)) > 1e-8) {
             throw new HttpError(400, 'Invalid price');
         }
 
@@ -78,17 +82,30 @@ function validate(data, partial = false) {
     return result;
 }
 
-function list(filters = {}) {
-    let records = Record.findAll();
+function checkId(id) {
+    if (!mongoose.isObjectIdOrHexString(id)) {
+        throw new HttpError(400, 'Invalid record ID');
+    }
+}
+
+function checkSeller(sellerId) {
+    if (!sellerId || !mongoose.isObjectIdOrHexString(sellerId)) {
+        throw new HttpError(401, 'Authentication required');
+    }
+}
+
+async function list(filters = {}) {
+    const query = { isHidden: false };
 
     if (filters.genre !== undefined) {
         if (typeof filters.genre !== 'string' || !filters.genre.trim()) {
             throw new HttpError(400, 'Invalid genre');
         }
 
-        records = records.filter(r =>
-            r.genre.toLowerCase() === filters.genre.trim().toLowerCase()
-        );
+        const genre = filters.genre.trim()
+            .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+        query.genre = new RegExp(`^${genre}$`, 'i');
     }
 
     if (filters.maxPrice !== undefined) {
@@ -100,14 +117,19 @@ function list(filters = {}) {
             throw new HttpError(400, 'Invalid maximum price');
         }
 
-        records = records.filter(r => r.price <= price);
+        query.price = { $lte: price };
     }
 
-    return records;
+    return Record.find(query).select(publicFields);
 }
 
-function getOne(id) {
-    const record = Record.findById(id);
+async function getOne(id) {
+    checkId(id);
+
+    const record = await Record.findOne({
+        _id: id,
+        isHidden: false
+    }).select(publicFields);
 
     if (!record) {
         throw new HttpError(404, 'Record not found');
@@ -116,28 +138,71 @@ function getOne(id) {
     return record;
 }
 
-function create(data) {
-    return Record.create(validate(data));
-}
+async function getOwned(id, sellerId) {
+    checkSeller(sellerId);
+    checkId(id);
 
-function update(id, data) {
-    const record = getOne(id);
+    const record = await Record.findById(id);
+
+    if (!record) {
+        throw new HttpError(404, 'Record not found');
+    }
+
+    if (String(record.seller) !== String(sellerId)) {
+        throw new HttpError(403, 'Access denied');
+    }
 
     if (record.status === 'sold') {
         throw new HttpError(409, 'Record already sold');
     }
 
-    return Record.update(id, validate(data, true));
+    return record;
 }
 
-function remove(id) {
-    const record = getOne(id);
+async function create(data, sellerId) {
+    checkSeller(sellerId);
 
-    if (record.status === 'sold') {
-        throw new HttpError(409, 'Record already sold');
+    const record = await Record.create({
+        ...validate(data),
+        seller: sellerId
+    });
+
+    return getOne(record._id);
+}
+
+async function update(id, data, sellerId) {
+    await getOwned(id, sellerId);
+
+    const record = await Record.findOneAndUpdate(
+        {
+            _id: id,
+            seller: sellerId,
+            status: 'for_sale'
+        },
+        { $set: validate(data, true) },
+        { returnDocument: 'after', runValidators: true }
+    ).select(publicFields);
+
+    if (!record) {
+        throw new HttpError(409, 'Record cannot be updated');
     }
 
-    Record.remove(id);
+    return record;
+}
+
+async function remove(id, sellerId) {
+    await getOwned(id, sellerId);
+
+    const result = await Record.deleteOne({
+        _id: id,
+        seller: sellerId,
+        status: 'for_sale',
+        offers: { $size: 0 }
+    });
+
+    if (result.deletedCount === 0) {
+        throw new HttpError(409, 'Record cannot be deleted');
+    }
 }
 
 module.exports = { list, getOne, create, update, remove };
