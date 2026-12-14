@@ -8,7 +8,8 @@
     "seed": "node --env-file=.env scripts/seed.js",
     "start": "node --env-file=.env server.js",
     "test": "node --test",
-    "seed:admin": "node --env-file=.env scripts/seed-admin.js --demo"
+    "seed:admin": "node --env-file=.env scripts/seed-admin.js --demo",
+    "test:integration": "node --env-file-if-exists=.env scripts/check-auth.js && node --env-file-if-exists=.env scripts/check-notifications.js && node --env-file-if-exists=.env scripts/check-wishlist-admin.js"
   },
   "repository": {
     "type": "git",
