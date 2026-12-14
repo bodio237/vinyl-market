@@ -22,7 +22,9 @@
   },
   "homepage": "https://github.com/bodio237/vinyl-market#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.4",
     "multer": "^2.5.0"
   }

@@ -1,4 +1,6 @@
 ﻿const express = require('express');
+
+const authRoutes = require('./routes/auth.routes');
 const recordRoutes = require('./routes/record.routes');
 const offerRoutes = require('./routes/offer.routes');
 const media = require('./controllers/record.media.controller');
@@ -14,6 +16,7 @@ app.get('/health', (req, res) => {
 
 app.get('/uploads/:filename', media.getCover);
 
+app.use('/api/auth', authRoutes);
 app.use('/api', offerRoutes);
 app.use('/api/records', recordRoutes);
 
