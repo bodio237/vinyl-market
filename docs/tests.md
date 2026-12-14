@@ -10,7 +10,8 @@ Dernière validation locale : 14 décembre 2026, branche integration/final-backe
 | dont tests spécifiques S3 | 9/9 (déjà compris dans les 84) |
 | scripts/check-notifications.js | 8/8 (validation précédente du backend intégré) |
 | scripts/check-wishlist-admin.js | 14/14 (validation précédente du backend intégré) |
-| Total cumulé | 106 scénarios réussis |
+| Authentification et sécurité (check-auth.js) | 13/13 |
+| Total cumulé | 119 scénarios réussis |
 | Docker API et MongoDB | healthy lors du dernier build |
 | Swagger sous Docker | HTTP 200 |
 | OpenAPI | 24 chemins, 29 opérations |
@@ -43,3 +44,5 @@ docker compose up -d --build --wait
 Swagger : http://localhost:3001/api-docs/.
 
 Les résultats CI et Bruno seront complétés après leur exécution effective. Aucun secret ni mot de passe administrateur n'est inclus dans ce rapport.
+
+CI GitHub Actions : workflow réussi sur le commit `b962614`.

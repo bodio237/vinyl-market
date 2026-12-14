@@ -106,7 +106,7 @@ La collection Bruno contient les scénarios initiaux et un dossier d'intégratio
 ## Validation finale du backend (S3)
 
 - [ERD V4 PDF](docs/erd-v4.pdf), [SVG](docs/erd-v4.svg), [Draw.io](docs/erd-v4.drawio) et [description](docs/erd.md).
-- [Rapport des tests](docs/tests.md) : 84 tests automatisés réussis, dont 9 spécifiques au cours S3, et 22 scénarios complémentaires déjà validés (106 au total cumulé).
+- [Rapport des tests](docs/tests.md) : 84 tests automatisés réussis, dont 9 spécifiques au cours S3, et 35 scénarios complémentaires réussis (119 au total cumulé).
 - Docker healthy et Swagger HTTP 200 lors des derniers essais ; CI et parcours Bruno sous Docker à confirmer.
 
 Nous avons choisi les JWT transmis dans l'en-tête Authorization plutôt que les sessions côté serveur. Le middleware authenticate identifie l'utilisateur et les services contrôlent les droits et les champs autorisés. Les refresh tokens sont hachés, renouvelés et révocables.
