@@ -51,7 +51,7 @@ async function updateProfile(userId, data) {
             userId,
             { $set: updates },
             {
-                new: true,
+                returnDocument: 'after',
                 runValidators: true
             }
         );
@@ -72,3 +72,4 @@ async function updateProfile(userId, data) {
 }
 
 module.exports = { updateProfile };
+

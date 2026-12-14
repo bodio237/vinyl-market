@@ -8,7 +8,9 @@ const authRoutes = require('./routes/auth.routes');
 
 const notificationRoutes = require('./routes/notification.routes');
 
+const helmet = require('helmet');
 const app = express();
+app.use(helmet());
 
 app.use(express.json());
 
@@ -28,5 +30,6 @@ app.use(notFound);
 app.use(errorHandler);
 
 module.exports = app;
+
 
 

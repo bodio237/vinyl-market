@@ -24,7 +24,7 @@ async function markAsRead(userId, notificationId) {
         {
             $set: { isRead: true }
         },
-        { new: true }
+        { returnDocument: 'after' }
     );
 
     if (!notification) {
@@ -105,3 +105,4 @@ module.exports = {
     notifyOffer,
     registerNotificationListeners
 };
+
