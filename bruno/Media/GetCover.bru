@@ -1,0 +1,17 @@
+meta {
+  name: Get Cover
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/uploads/{{coverFilename}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Cover retrieved", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Received Offers
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/offers/received
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Received offers retrieved", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(JSON.stringify(res.getBody())).to.include(bru.getVar("offerId"));
+  });
+}

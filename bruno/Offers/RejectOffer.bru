@@ -1,0 +1,21 @@
+meta {
+  name: Reject Offer
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/offers/{{offerId}}/reject
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Offer rejected", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

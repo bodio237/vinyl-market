@@ -1,0 +1,18 @@
+meta {
+  name: Verify Sale
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/records/{{recordId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Record successfully sold", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("sold");
+  });
+}

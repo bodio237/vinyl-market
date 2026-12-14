@@ -1,0 +1,20 @@
+meta {
+  name: Search and Filters
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/records?search=Bruno%20{{suffix}}&genre=Rock&minPrice=20&maxPrice=60&page=1&limit=10&sort=price_asc
+  body: none
+  auth: none
+}
+
+tests {
+  test("Combined filters work", function () {
+    expect(res.getStatus()).to.equal(200);
+    const records = res.getBody();
+    expect(records).to.be.an("array");
+    expect(records.some(r => r._id === bru.getVar("recordId"))).to.equal(true);
+  });
+}

@@ -1,0 +1,40 @@
+meta {
+  name: Create Record
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/records
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "Bruno {{suffix}}",
+    "artist": "Fleetwood Mac",
+    "genre": "Rock",
+    "year": 1977,
+    "condition": "NM",
+    "price": 50,
+    "description": "VinylMarket Bruno integration test"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("recordId", res.getBody()._id);
+  }
+}
+
+tests {
+  test("Record created", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody()._id).to.be.a("string");
+  });
+}

@@ -1,0 +1,18 @@
+meta {
+  name: Verify Unsold Record
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/records/{{recordId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Record remains available", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("for_sale");
+  });
+}

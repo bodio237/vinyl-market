@@ -1,0 +1,17 @@
+meta {
+  name: Profile Without Token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+tests {
+  test("Authentication required", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
