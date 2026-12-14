@@ -1,388 +1,103 @@
 # VinylMarket
 
-VinylMarket est une application de vente et d'achat de vinyles
-entre particuliers, réalisée dans le cadre du cours Node.js à
-l'ISEN Nantes.
+Marketplace de vinyles développée dans le cadre du projet Node.js de l'ISEN Nantes. L'API permet de publier des annonces, rechercher des disques et conclure une vente par acceptation d'une offre. L'interface graphique est la prochaine étape.
 
-Le projet repose sur une API REST permettant aux utilisateurs
-de publier des annonces, rechercher des vinyles et négocier
-des offres d'achat.
+## Équipe
 
-## Membres du projet
+| Partie | Contribution principale |
+| --- | --- |
+| Pricilia Bodio (A) | Catalogue, recherche, offres et ventes, médias, Docker, tests métier et documentation API |
+| Danielle Keune (B) | Comptes, profil, JWT et refresh tokens, WebSockets, notifications, favoris et administration |
+| Commun | Architecture, intégration, tests, documentation et CI |
 
-- Pricilia Bodio : catalogue, recherche, annonces, offres,
-  transactions, Docker et documentation API.
-- Danielle Keune : gestion des utilisateurs, authentification,
-  autorisations, profil et fonctionnalités associées.
+## Démarrage local
 
-## Technologies utilisées
+Prérequis : Node.js 24, npm, Git et MongoDB 8 (local ou WSL). Docker Desktop est facultatif pour le mode local.
 
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JSON Web Token (JWT)
-- bcryptjs
-- Multer
-- Docker et Docker Compose
-- Swagger / OpenAPI
-- Bruno
-- Node.js Test Runner
-- Git et GitHub
-
-## Fonctionnalités disponibles
-
-### Utilisateurs
-
-- Inscription et connexion.
-- Hachage des mots de passe.
-- Authentification par JWT.
-- Consultation du profil personnel.
-- Gestion des rôles et des autorisations.
-
-### Catalogue
-
-- Consultation publique des annonces.
-- Création, modification et suppression des annonces.
-- Consultation de ses propres annonces.
-- Recherche par titre et artiste.
-- Recherche textuelle dans les descriptions.
-- Filtres cumulables.
-- Pagination et tri.
-- Ajout et consultation des pochettes.
-
-### Offres et transactions
-
-- Proposition d'une offre d'achat.
-- Consultation des offres envoyées et reçues.
-- Acceptation ou refus d'une offre.
-- Mise à jour du statut du vinyle après une vente.
-- Protection contre les doubles ventes.
-
-## Architecture du projet
-
-Le projet utilise une architecture organisée en couches :
-
-| Dossier | Responsabilité |
-|---|---|
-| config | Configuration de la base de données |
-| controllers | Traitement des requêtes HTTP |
-| routes | Définition des endpoints REST |
-| services | Logique métier |
-| models | Modèles Mongoose |
-| middlewares | Authentification et gestion des erreurs |
-| events | Événements métier |
-| scripts | Initialisation des données |
-| tests | Tests automatisés |
-| docs | Documentation technique et OpenAPI |
-| bruno | Collection de requêtes API |
-
-Le traitement d'une requête suit généralement le parcours :
-
-Client -> Route -> Middleware -> Controller -> Service -> MongoDB
-
-## Installation
-
-### Prérequis
-
-- Node.js 24
-- npm
-- Git
-- MongoDB 8
-- Docker Desktop pour le lancement conteneurisé
-
-### Récupération du projet
-
-La branche d'intégration actuelle est integration/auth-records.
-
-```bash
-git clone -b integration/auth-records https://github.com/bodio237/vinyl-market.git
-cd vinyl-market
+~~~powershell
 npm ci
-```
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+~~~
 
-### Variables d'environnement
+Ne remplacez pas un fichier .env existant. Dans .env, configurez PORT=3000, MONGO_URL=mongodb://127.0.0.1:27017/vinylmarket et JWT_EXPIRES_IN=1h. Générer une valeur aléatoire pour JWT_SECRET avec la commande ci-dessous, puis la copier dans .env (minimum 32 octets). Ne jamais committer .env.
 
-Sous PowerShell, créer le fichier .env s'il n'existe pas :
-
-```powershell
-if (-not (Test-Path .env)) {
-    Copy-Item .env.example .env
-}
-```
-
-Renseigner les variables suivantes :
-
-```env
-PORT=3000
-MONGO_URL=mongodb://127.0.0.1:27017/vinylmarket
-JWT_SECRET=your_private_random_secret
-JWT_EXPIRES_IN=1h
-```
-
-Une clé aléatoire peut être générée avec :
-
-```bash
+~~~powershell
 node -e "console.log(require('node:crypto').randomBytes(64).toString('hex'))"
-```
-
-Le fichier .env ne doit jamais être publié sur GitHub.
-
-## Lancement en local
-
-Démarrer MongoDB avant le serveur.
-
-```bash
-npm run dev
-```
-
-Adresse de l'API :
-
-http://localhost:3000
-
-Pour ajouter les annonces de démonstration :
-
-```bash
 npm run seed
-```
+npm run dev
+~~~
 
-## Lancement avec Docker
-
-Après avoir configuré le fichier .env :
-
-```bash
-docker compose up -d --build --wait
-docker compose ps
-```
-
-L'API Docker est accessible sur :
-
-http://localhost:3001
-
-Pour arrêter les conteneurs :
-
-```bash
-docker compose down
-```
-
-Les données MongoDB et les pochettes sont conservées dans
-des volumes Docker.
-
-## Documentation Swagger
-
-Swagger permet de consulter et tester les endpoints REST.
-
-- Local : http://localhost:3000/api-docs/
-- Docker : http://localhost:3001/api-docs/
-
-La spécification OpenAPI est accessible sur /api-docs.json.
-
-Pour tester une route protégée :
-
-1. Créer un compte.
-2. Se connecter.
-3. Récupérer le token JWT.
-4. Cliquer sur Authorize dans Swagger.
-5. Renseigner le token.
-6. Exécuter la requête souhaitée.
-## Principales routes API
-
-### Authentification
-
-| Méthode | Route | Authentification |
-|---|---|---|
-| POST | /api/auth/register | Non |
-| POST | /api/auth/login | Non |
-| GET | /api/auth/me | Oui |
-
-### Catalogue
-
-| Méthode | Route | Authentification |
-|---|---|---|
-| GET | /api/records | Non |
-| GET | /api/records/:id | Non |
-| GET | /api/records/mine | Oui |
-| POST | /api/records | Oui |
-| PATCH | /api/records/:id | Oui |
-| DELETE | /api/records/:id | Oui |
-
-### Offres
-
-| Méthode | Route | Authentification |
-|---|---|---|
-| POST | /api/records/:id/offers | Oui |
-| GET | /api/offers/sent | Oui |
-| GET | /api/offers/received | Oui |
-| PATCH | /api/offers/:id/accept | Oui |
-| PATCH | /api/offers/:id/reject | Oui |
-
-### Pochettes
-
-| Méthode | Route | Authentification |
-|---|---|---|
-| POST | /api/records/:id/cover | Oui |
-| GET | /uploads/:filename | Non |
-
-### Système
-
-| Méthode | Route |
-|---|---|
-| GET | /health |
-
-## Recherche et filtrage
-
-Les paramètres disponibles comprennent :
-
-- search
-- fullText
-- genre
-- year
-- condition
-- status
-- minPrice
-- maxPrice
-- page
-- limit
-- sort
-
-Exemple de recherche combinée :
-
-```text
-GET /api/records?genre=Rock&minPrice=20&maxPrice=60&page=1&limit=10&sort=price_asc
-```
-
-Les paramètres search et fullText ne doivent pas être utilisés
-simultanément.
-
-## Sécurité
-
-- Les mots de passe sont hachés avec bcrypt.
-- Les routes privées nécessitent un JWT valide.
-- Un utilisateur ne peut modifier que ses propres annonces.
-- Un utilisateur ne peut pas faire une offre sur sa propre annonce.
-- Une annonce vendue reste consultable mais ne peut plus être vendue.
-- L'acceptation d'une offre utilise une mise à jour atomique.
-- Les pochettes sont limitées à 5 Mio et aux formats JPEG, PNG et WebP.
-
-## Collection Bruno
-
-Une collection de 24 requêtes est disponible dans le dossier bruno.
-
-Pour l'utiliser :
-
-1. Ouvrir Bruno.
-2. Sélectionner Open Collection.
-3. Ouvrir le dossier bruno du projet.
-4. Sélectionner l'environnement Local ou Docker.
-5. Exécuter les requêtes dans l'ordre du scénario souhaité.
-
-Pour une transaction complète :
-
-1. System / Health
-2. Authentication / Register
-3. Authentication / Login
-4. Authentication / Profile
-5. Records / Create Record
-6. Offers / Register Buyer
-7. Offers / Create Offer
-8. Offers / Sent Offers
-9. Offers / Received Offers
-10. Offers / Accept Offer
-11. Offers / Verify Sale
-
-Les tokens et les identifiants sont transmis entre les requêtes
-grâce aux variables temporaires de Bruno.
-
-Pour tester le refus d'une offre, créer une nouvelle annonce et
-une nouvelle offre avant d'exécuter Reject Offer et Verify Unsold Record.
-
-Pour tester la suppression, créer une annonce sans offre.
-
-## Tests automatisés
-
-```bash
-npm test
-```
-
-Les tests nécessitent une instance MongoDB de test (localhost:27017 par défaut, configurable via TEST_MONGO_URL).
-
-Résultat historique avant audit : 14 décembre 2026. Voir la validation actuelle ci-dessous.
-
-| Catégorie | Tests réussis |
-|---|---:|
-| Authentification et autorisations | 4 |
-| Catalogue et transactions | 7 |
-| Pochettes, annonces personnelles et recherche textuelle | 8 |
-| Total historique avant audit | 19/19 |
-
-Les tests couvrent notamment les permissions, les filtres,
-les offres invalides, les doubles ventes et la gestion des images.
-
-Des scénarios HTTP ont également été exécutés pour vérifier
-les échanges entre utilisateurs authentifiés.
-
-## Documentation technique
-
-- Contrat API : docs/api-contract.md
-- Spécification OpenAPI : docs/openapi.js
-- Collection API : bruno/
-
-## Fonctionnalités en cours ou prévues
-
-- Modification du profil utilisateur.
-- Gestion des refresh tokens.
-- Notifications en temps réel avec WebSockets.
-- Liste de favoris.
-- Administration.
-- Interface graphique utilisateur.
-
-## État du projet
-
-Le catalogue, les transactions, l'authentification JWT et
-les principales fonctionnalités REST sont opérationnels.
-
-L'intégration des fonctionnalités complémentaires et la
-validation finale du projet sont en cours.
-
----
-
-Projet académique ISEN Nantes - 2026/2027.
-
-- [Diagramme de donnees ERD](docs/erd.md)
-- [Rapport des tests](docs/tests.md)
-
-## Consolidation technique après l'audit
-
-- Prix et offres en euros, entre 0,01 et 10 000, normalisés à deux décimales. Les filtres acceptent zéro.
-- Une seule offre en attente par acheteur et annonce ; 50 offres maximum au total. Contrôles atomiques.
-- Suppression physique uniquement pour une annonce disponible sans aucune offre ; nettoyage de la pochette après suppression. Une offre rejetée empêche aussi la suppression.
-- Bus V1 : isolation des erreurs synchrones et asynchrones ; livraison non persistante.
-- Index supplémentaires sur seller/createdAt, offers.buyer et offers._id.
-- Helmet, limitation des requêtes d'authentification (20 par IP par 15 minutes), secret JWT de 32 octets minimum au démarrage et erreurs JSON normalisées.
-- Validation MIME et signature des images ; pas de décodage complet ni de garantie de nettoyage en cas d'erreur disque.
+API : http://localhost:3000 ; Swagger : http://localhost:3000/api-docs/ ; santé : GET /health.
 
 ### Comptes de démonstration
 
-Exécuter `npm run seed` en local ou `docker compose exec api node scripts/seed.js --demo` dans le conteneur de démonstration reconstruit.
+| Email | Mot de passe initial | Rôle |
+| --- | --- | --- |
+| seller@vinylmarket.example | VinylDemo2026! | user |
+| buyer@vinylmarket.example | VinylDemo2026! | user |
 
-| Compte | Email | Mot de passe initial |
-|---|---|---|
-| Vendeur | seller@vinylmarket.example | VinylDemo2026! |
-| Acheteur | buyer@vinylmarket.example | VinylDemo2026! |
+Le seed conserve les comptes et données existants, ne réinitialise pas les mots de passe et refuse les collisions d'identifiants. Ces comptes publics ne sont destinés qu'aux démonstrations locales. Pour créer explicitement un administrateur local :
 
-Ces identifiants sont publics et réservés aux essais. Le seed préserve les mots de passe et les données déjà modifiés. Ne jamais activer ces comptes dans une vraie mise en production.
+~~~powershell
+npm run seed:admin
+~~~
 
-### Validation actuelle
+Le mot de passe aléatoire de admin@vinylmarket.example est affiché une seule fois. Le script ne modifie ni ne promeut un compte existant.
 
-64 tests automatisés réussis le 14 décembre 2026. Pour choisir une instance MongoDB de test sous PowerShell :
+## Docker
 
-```powershell
-$env:TEST_MONGO_URL = 'mongodb://127.0.0.1:27017'
+~~~powershell
+docker compose up -d --build --wait
+docker compose exec api node scripts/seed.js --demo
+docker compose exec api node scripts/seed-admin.js --demo
+~~~
+
+API Docker : http://localhost:3001 ; Swagger : http://localhost:3001/api-docs/. MongoDB Docker est exposé localement sur 27018. Les volumes conservent les données ; ne pas utiliser docker compose down -v sauf si leur suppression est volontaire.
+
+## API REST
+
+Les opérations privées utilisent Authorization: Bearer suivi du token d'accès. Les routes admin exigent le rôle admin. Les requêtes et réponses sont détaillées dans Swagger et [le contrat API](docs/api-contract.md).
+
+| Domaine | Méthodes et chemins |
+| --- | --- |
+| Authentification | POST /api/auth/register, /login, /refresh, /logout ; GET et PATCH /api/auth/me |
+| Catalogue | GET et POST /api/records ; GET /api/records/mine ; GET, PATCH et DELETE /api/records/:id |
+| Offres | POST /api/records/:id/offers ; GET /api/offers/sent et /received ; PATCH /api/offers/:id/accept et /reject |
+| Médias | POST /api/records/:id/cover ; GET /uploads/:filename |
+| Notifications | GET /api/notifications ; PATCH /api/notifications/read-all et /:id/read |
+| Favoris | GET /api/wishlist ; POST et DELETE /api/wishlist/:recordId |
+| Administration | GET /api/admin/records ; PATCH /api/admin/records/:id/hide et /unhide |
+
+Recherche : search (titre/artiste), fullText (titre/artiste/description), genre, condition, year, status, minPrice et maxPrice ; filtres cumulables, pagination et tri. search et fullText ne se combinent pas. Les réponses de liste fournissent les en-têtes X-Total-Count, X-Page, X-Limit et X-Total-Pages.
+
+## Architecture et décisions métier
+
+Express 5, Mongoose 9, MongoDB, Socket.IO et JWT. Le serveur initialise la base avant d'écouter. Les routes délèguent aux contrôleurs et services ; les modèles définissent la persistance.
+
+- Les montants sont en euros, normalisés à deux décimales, avec un plafond de 10 000 euros pour les montants métier.
+- Les offres sont des sous-documents de Record ; maximum 50 offres, une seule pending par acheteur et annonce. L'acceptation atomique empêche les doubles ventes. Une annonce vendue reste consultable.
+- La suppression physique est réservée au propriétaire d'une annonce non vendue et sans offre. Les pochettes et favoris liés sont nettoyés ; la modération utilise isHidden, pas deletedAt.
+- Les refresh tokens sont stockés sous forme hachée, expirent après sept jours et sont révoqués lors de la rotation ou de la déconnexion. Les mots de passe sont hachés avec bcrypt.
+- Les notifications persistantes utilisent le bus d'événements V1 et les salles Socket.IO privées. Ce bus est local au processus ; il ne constitue pas une file durable.
+- Les pochettes JPG/PNG/WebP sont limitées à 5 Mio et vérifiées côté serveur. Un réencodage complet n'est pas implémenté.
+
+Voir [les décisions d'intégration](docs/integration-decisions.md). L'ERD V3 est une version historique avant fusion ; la V4 doit refléter les cinq collections finales et le sous-document Offer.
+
+## Tests et validation
+
+~~~powershell
 npm test
-```
+node --env-file=.env scripts/check-notifications.js
+node --env-file=.env scripts/check-wishlist-admin.js
+~~~
 
-Voir [le rapport de validation](docs/tests.md) et [le contrat API](docs/api-contract.md).
+Les tests utilisent des bases temporaires ; TEST_MONGO_URL permet de configurer l'instance MongoDB pour les tests qui la prennent en charge. Dernier résultat observé avant la mise à jour documentaire : 73 tests Node, 8 scénarios notifications et 14 scénarios favoris/admin réussis (95 au total). Voir [le rapport](docs/tests.md). La CI GitHub Actions a été configurée ; son résultat doit être vérifié sur GitHub.
 
-### Diagramme de données V3
+La collection Bruno contient les scénarios initiaux et un dossier d'intégration. Utiliser l'environnement Local (3000) ou Docker (3001). Les parcours qui modifient une annonce nécessitent des données de test ; exécuter les requêtes dans l'ordre indiqué, pas toutes indistinctement.
 
-[ERD et choix techniques](docs/erd.md) · [PDF](docs/erd-v3.pdf). Les trois modèles supplémentaires de la conception restent à confirmer avec Danielle.
+## Livrables
+
+- API, code source et tests : ce dépôt.
+- Swagger : /api-docs/ et /api-docs.json.
+- [Contrat API](docs/api-contract.md), [décisions d'intégration](docs/integration-decisions.md), [rapport de tests](docs/tests.md).
+- ERD définitif V4 à intégrer après la validation de la branche commune.

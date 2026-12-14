@@ -8,3 +8,11 @@
 - Refresh tokens, wishlist, notifications and administration are extras; authenticated WebSocket functionality itself is required. Final classification and ERD V4 will be confirmed against the course requirements and final commit.
 - Prices and offers use euros with two decimal places, capped at 10,000 EUR. At most 50 offers per record; one pending offer per buyer per record.
 - CI uses Node 24, MongoDB 8 and runs npm test plus the two integration check scripts. CI outcome must be verified after pushing the branch.
+
+## Validation avant ERD V4
+
+- Modèles fusionnés : User, Record (Offer intégré), RefreshToken, Notification, Wishlist.
+- isHidden assure la modération ; deletedAt retiré. Suppression physique restrictive et nettoyage des favoris vérifiés.
+- Mongoose 9.13.4, Socket.IO 4.8.4.
+- Obligatoire : comptes, annonces, filtres, transaction par offre, persistance, WebSocket. Profil modifiable demandé par le professeur. Extras retenus : refresh tokens, notifications persistantes, favoris, administration, upload, pagination, recherche avancée, Docker, Swagger, Bruno, tests et CI.
+- 95 scénarios validés sur le commit ababf72 ; vérifier le résultat final après les modifications documentaires.

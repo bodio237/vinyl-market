@@ -1,0 +1,19 @@
+meta {
+  name: Get-notifications
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/notifications
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{finalToken}}
+}
+
+script:post-response {
+  if (res.getStatus() !== 200) throw new Error('Expected HTTP 200, got '+res.getStatus());
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Read-all-notifications
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/notifications/read-all
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{finalToken}}
+}
+
+script:post-response {
+  if (res.getStatus() !== 200) throw new Error('Expected HTTP 200, got '+res.getStatus());
+}

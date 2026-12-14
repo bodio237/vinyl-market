@@ -304,3 +304,43 @@ module.exports.paths['/api/auth/login'].post.responses[401] = {
     errors('/api/records/{id}/cover','post',[400,401,403,404,409,413,415]);
     return spec;
 })(module.exports);
+
+// BEGIN FINAL BACKEND OPENAPI
+(() => {
+    const spec = module.exports;
+    const paths = spec.paths;
+    const json = schema => ({'application/json': {schema}});
+    const ref = name => ({$ref: '#/components/schemas/' + name});
+    const reply = (description, schema) => ({description, ...(schema ? {content:json(schema)} : {})});
+    const errors = codes => Object.fromEntries(codes.map(code => [code,reply(({400:'Invalid request',401:'Authentication required or invalid token',403:'Forbidden',404:'Resource not found',409:'Conflict',429:'Too many authentication attempts',500:'Internal server error'})[code],{type:'object',properties:{error:{type:'string'}}})]));
+    const body = schema => ({required:true,content:json(schema)});
+    const operation = (tag,summary,code,description,opts={}) => ({tags:[tag],summary,security:opts.public?[]:[{bearerAuth:[]}],...(opts.body?{requestBody:body(opts.body)}:{}),...(opts.parameters?{parameters:opts.parameters}:{}),responses:{[code]:reply(description,opts.response),...errors(opts.errors||[401,500])}});
+    const id = name => ({name,in:'path',required:true,schema:{type:'string',pattern:'^[a-fA-F0-9]{24}$'}});
+    spec.components ||= {}; spec.components.schemas ||= {};
+    Object.assign(spec.components.schemas,{
+        FinalPublicUser:{type:'object',properties:{_id:{type:'string'},username:{type:'string'},email:{type:'string',format:'email'},role:{type:'string',enum:['user','admin']}}},
+        FinalSession:{type:'object',required:['user','token','refreshToken'],properties:{user:ref('FinalPublicUser'),token:{type:'string',description:'JWT access token'},refreshToken:{type:'string',pattern:'^[a-f0-9]{64}$',description:'Opaque refresh token; rotate on use'}}},
+        FinalRefreshInput:{type:'object',required:['refreshToken'],properties:{refreshToken:{type:'string',pattern:'^[a-f0-9]{64}$'}}},
+        FinalProfileInput:{type:'object',minProperties:1,additionalProperties:false,properties:{username:{type:'string'},email:{type:'string',format:'email'}}}
+    });
+    for (const [url,code] of [['/api/auth/register','201'],['/api/auth/login','200']]) {
+        const op=paths[url].post;
+        op.responses[code]=reply('Authenticated session',ref('FinalSession'));
+    }
+    paths['/api/auth/me'].patch=operation('Authentication','Update own profile','200','Updated public user',{body:ref('FinalProfileInput'),response:ref('FinalPublicUser'),errors:[400,401,404,409,500]});
+    paths['/api/auth/refresh']={post:operation('Authentication','Rotate refresh token','200','New authenticated session',{public:true,body:ref('FinalRefreshInput'),response:ref('FinalSession'),errors:[401,429,500]})};
+    paths['/api/auth/logout']={post:operation('Authentication','Revoke refresh token','204','Refresh token revoked',{public:true,body:ref('FinalRefreshInput'),errors:[401,500]})};
+    paths['/api/notifications']={get:operation('Notifications','List own notifications','200','Own notifications')};
+    paths['/api/notifications/read-all']={patch:operation('Notifications','Mark all own notifications as read','200','Notifications updated')};
+    paths['/api/notifications/{id}/read']={patch:operation('Notifications','Mark own notification as read','200','Notification updated',{parameters:[id('id')],errors:[400,401,404,500]})};
+    paths['/api/wishlist']={get:operation('Wishlist','List own favorite records','200','Own favorites; hidden and deleted records excluded')};
+    paths['/api/wishlist/{recordId}']={
+        post:operation('Wishlist','Add record to favorites','201','Favorite created',{parameters:[id('recordId')],errors:[400,401,404,409,500]}),
+        delete:operation('Wishlist','Remove favorite','204','Favorite removed',{parameters:[id('recordId')],errors:[400,401,404,500]})
+    };
+    paths['/api/admin/records']={get:operation('Administration','List records as administrator','200','Record list',{errors:[401,403,500]})};
+    for (const action of ['hide','unhide']) paths['/api/admin/records/{id}/'+action]={patch:operation('Administration',action==='hide'?'Hide record':'Restore record visibility','200','Record visibility updated',{parameters:[id('id')],errors:[400,401,403,404,500]})};
+    spec.tags ||= [];
+    for(const name of ['Notifications','Wishlist','Administration']) if(!spec.tags.some(t=>t.name===name)) spec.tags.push({name});
+})();
+// END FINAL BACKEND OPENAPI

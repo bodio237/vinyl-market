@@ -29,6 +29,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
 app.get('/uploads/:filename', media.getCover);
 
+app.use('/api/auth/refresh', require('./middlewares/security').createAuthLimiter());
 app.use('/api/auth', authRoutes);
 app.use('/api', offerRoutes);
 app.use('/api/records', recordRoutes);

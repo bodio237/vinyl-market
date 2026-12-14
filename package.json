@@ -7,14 +7,15 @@
     "dev": "node --watch --env-file=.env server.js",
     "seed": "node --env-file=.env scripts/seed.js",
     "start": "node --env-file=.env server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "seed:admin": "node --env-file=.env scripts/seed-admin.js --demo"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bodio237/vinyl-market.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Pricilia Bodio and Danielle Keune",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
@@ -34,5 +35,8 @@
   },
   "devDependencies": {
     "socket.io-client": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

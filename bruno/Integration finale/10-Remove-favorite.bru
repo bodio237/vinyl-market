@@ -1,0 +1,19 @@
+meta {
+  name: Remove-favorite
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/api/wishlist/{{finalRecordId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{finalToken}}
+}
+
+script:post-response {
+  if (res.getStatus() !== 204) throw new Error('Expected HTTP 204, got '+res.getStatus());
+}

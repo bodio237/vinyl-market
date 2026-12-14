@@ -1,0 +1,19 @@
+meta {
+  name: Admin-forbidden
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/admin/records
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{finalToken}}
+}
+
+script:post-response {
+  if (res.getStatus() !== 403) throw new Error('Expected HTTP 403, got '+res.getStatus());
+}

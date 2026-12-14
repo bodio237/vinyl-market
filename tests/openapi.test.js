@@ -16,6 +16,6 @@ test('OpenAPI documents pagination, rate limits and public response schemas', ()
     assert.ok(p['/api/auth/login'].post.responses[429]);
     assert.ok(p['/api/auth/register'].post.responses[429]);
     assert.ok(!Object.hasOwn(spec.components.schemas.VmUser.properties,'passwordHash'));
-    assert.equal(Object.keys(p).length,14);
+    assert.equal(Object.keys(p).length, 24);
     assert.equal(p['/api/records/{id}'].delete.responses[204].content,undefined);
 });

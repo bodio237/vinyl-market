@@ -113,3 +113,9 @@ pas une livraison persistante en cas d'arret du serveur.
 - Nouvelle offre possible apres un refus si le plafond le permet.
 - Verification atomique dans MongoDB.
 - HTTP 409 si une limite est atteinte.
+
+## Contrat après fusion finale
+
+Les réponses register et login incluent user, token (JWT) et refreshToken. PATCH /api/auth/me accepte uniquement username et email. POST /api/auth/refresh reçoit refreshToken et renvoie une nouvelle session ; le token précédent est révoqué. POST /api/auth/logout reçoit refreshToken et renvoie 204 ; le JWT déjà émis reste utilisable jusqu’à expiration. Le refresh dispose d’un limiteur de 20 tentatives par IP sur 15 minutes.
+
+Routes privées supplémentaires : GET /api/notifications, PATCH /api/notifications/read-all et /api/notifications/:id/read ; GET /api/wishlist, POST et DELETE /api/wishlist/:recordId. Routes administrateur : GET /api/admin/records, PATCH /api/admin/records/:id/hide et /unhide. La suppression physique d’une annonce nettoie aussi les favoris associés ; la modération utilise isHidden. Voir Swagger pour les méthodes, paramètres et statuts.

@@ -1,0 +1,21 @@
+meta {
+  name: Rotate-refresh-token
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/refresh
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refreshToken": "{{finalRefresh}}"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() !== 200) throw new Error('Expected HTTP 200, got '+res.getStatus()); const b=res.getBody(); bru.setVar('finalToken',b.token); bru.setVar('finalRefresh',b.refreshToken);
+}
