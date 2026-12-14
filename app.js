@@ -1,4 +1,6 @@
 ﻿const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const openapi = require('./docs/openapi');
 
 const authRoutes = require('./routes/auth.routes');
 const recordRoutes = require('./routes/record.routes');
@@ -13,6 +15,12 @@ app.use(express.json());
 app.get('/health', (req, res) => {
     res.status(200).json({ status: 'ok' });
 });
+
+app.get('/api-docs.json', (req, res) => {
+    res.json(openapi);
+});
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
 app.get('/uploads/:filename', media.getCover);
 
