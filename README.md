@@ -81,7 +81,7 @@ Express 5, Mongoose 9, MongoDB, Socket.IO et JWT. Le serveur initialise la base 
 - Les notifications persistantes utilisent le bus d'événements V1 et les salles Socket.IO privées. Ce bus est local au processus ; il ne constitue pas une file durable.
 - Les pochettes JPG/PNG/WebP sont limitées à 5 Mio et vérifiées côté serveur. Un réencodage complet n'est pas implémenté.
 
-Voir [les décisions d'intégration](docs/integration-decisions.md). L'ERD V3 est une version historique avant fusion ; la V4 doit refléter les cinq collections finales et le sous-document Offer.
+Voir [les décisions d'intégration](docs/integration-decisions.md). L’ERD V4 représente les cinq collections finales et le sous-document Offer. La V3 est conservée comme historique.
 
 ## Tests et validation
 
@@ -101,3 +101,13 @@ La collection Bruno contient les scénarios initiaux et un dossier d'intégratio
 - Swagger : /api-docs/ et /api-docs.json.
 - [Contrat API](docs/api-contract.md), [décisions d'intégration](docs/integration-decisions.md), [rapport de tests](docs/tests.md).
 - ERD définitif V4 à intégrer après la validation de la branche commune.
+
+<!-- final-validation-s3:start -->
+## Validation finale du backend (S3)
+
+- [ERD V4 PDF](docs/erd-v4.pdf), [SVG](docs/erd-v4.svg), [Draw.io](docs/erd-v4.drawio) et [description](docs/erd.md).
+- [Rapport des tests](docs/tests.md) : 84 tests automatisés réussis, dont 9 spécifiques au cours S3, et 22 scénarios complémentaires déjà validés (106 au total cumulé).
+- Docker healthy et Swagger HTTP 200 lors des derniers essais ; CI et parcours Bruno sous Docker à confirmer.
+
+Nous avons choisi les JWT transmis dans l'en-tête Authorization plutôt que les sessions côté serveur. Le middleware authenticate identifie l'utilisateur et les services contrôlent les droits et les champs autorisés. Les refresh tokens sont hachés, renouvelés et révocables.
+<!-- final-validation-s3:end -->

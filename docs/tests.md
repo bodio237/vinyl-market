@@ -1,14 +1,45 @@
-# Rapport de validation du backend commun
+# VinylMarket — Rapport de validation du backend
 
-Dernière exécution observée avant la mise à jour finale de Swagger : branche integration/final-backend, commit ababf72.
+Dernière validation locale : 14 décembre 2026, branche integration/final-backend, après a92e578 et ajout des tests S3.
 
-| Suite | Résultat |
+## Résultats observés
+
+| Vérification | Résultat |
 | --- | --- |
-| npm test (dont profil, tokens et Socket.IO) | 73/73 |
-| check-notifications.js | 8/8 |
-| check-wishlist-admin.js | 14/14 |
-| Total des scénarios | 95/95 |
+| npm test | 84/84, aucun échec ni test ignoré |
+| dont tests spécifiques S3 | 9/9 (déjà compris dans les 84) |
+| scripts/check-notifications.js | 8/8 (validation précédente du backend intégré) |
+| scripts/check-wishlist-admin.js | 14/14 (validation précédente du backend intégré) |
+| Total cumulé | 106 scénarios réussis |
+| Docker API et MongoDB | healthy lors du dernier build |
+| Swagger sous Docker | HTTP 200 |
+| OpenAPI | 24 chemins, 29 opérations |
+| GitHub Actions | configuration présente ; exécution finale à confirmer |
+| Bruno | collection publiée ; parcours complet Docker à confirmer |
 
-Aucun échec observé. La suppression physique et le nettoyage des favoris associés ont été vérifiés. Les huit scénarios de notification incluent la persistance, le temps réel, la confidentialité et les modifications autorisées. Les tests de profil et de rotation des refresh tokens passent avec Mongoose 9.13.4.
+Les 22 scénarios complémentaires sont comptés séparément de npm test. Les neuf tests S3 n'ont modifié aucun service métier. Ce bilan n'est pas une mesure de couverture de code.
 
-Deux tests supplémentaires (documentation et limitation du refresh) sont ajoutés après ce résultat. Relancer les trois suites pour actualiser les chiffres. La CI distante, le Docker reconstruit après fusion et Bruno sous Docker restent à confirmer.
+## Scénarios S3
+
+Injection d'opérateurs MongoDB dans le mot de passe ; contrôle du vendeur à la création et à la modification ; interdiction des changements directs de statut ; attribution du rôle administrateur impossible à l'inscription ; confidentialité des offres et données privées ; ObjectId invalide ; protection des annonces vendues ; accès anonyme aux routes privées.
+
+## Reproduction
+
+Avec MongoDB actif et les variables d'environnement locales configurées :
+
+```sh
+npm ci
+npm test
+node --env-file=.env scripts/check-notifications.js
+node --env-file=.env scripts/check-wishlist-admin.js
+```
+
+Les tests utilisent des bases temporaires. Ne pas utiliser une base de production.
+
+```sh
+docker compose up -d --build --wait
+```
+
+Swagger : http://localhost:3001/api-docs/.
+
+Les résultats CI et Bruno seront complétés après leur exécution effective. Aucun secret ni mot de passe administrateur n'est inclus dans ce rapport.
