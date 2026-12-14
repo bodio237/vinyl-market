@@ -15,10 +15,10 @@ Dernière validation locale : 14 décembre 2026, branche integration/final-backe
 | Docker API et MongoDB | healthy lors du dernier build |
 | Swagger sous Docker | HTTP 200 |
 | OpenAPI | 24 chemins, 29 opérations |
-| GitHub Actions | configuration présente ; exécution finale à confirmer |
-| Bruno | collection publiée ; parcours complet Docker à confirmer |
+| GitHub Actions | workflow réussi sur b962614 |
+| Bruno | 12/12 requêtes Integration finale sous Docker ; parcours de vente manuel réussi selon le retour de test |
 
-Les 22 scénarios complémentaires sont comptés séparément de npm test. Les neuf tests S3 n'ont modifié aucun service métier. Ce bilan n'est pas une mesure de couverture de code.
+Les 35 scénarios complémentaires sont comptés séparément de npm test. Les neuf tests S3 n'ont modifié aucun service métier. Ce bilan n'est pas une mesure de couverture de code.
 
 ## Scénarios S3
 
@@ -31,8 +31,7 @@ Avec MongoDB actif et les variables d'environnement locales configurées :
 ```sh
 npm ci
 npm test
-node --env-file=.env scripts/check-notifications.js
-node --env-file=.env scripts/check-wishlist-admin.js
+npm run test:integration
 ```
 
 Les tests utilisent des bases temporaires. Ne pas utiliser une base de production.
@@ -43,6 +42,6 @@ docker compose up -d --build --wait
 
 Swagger : http://localhost:3001/api-docs/.
 
-Les résultats CI et Bruno seront complétés après leur exécution effective. Aucun secret ni mot de passe administrateur n'est inclus dans ce rapport.
+CI et Bruno Docker validés sur les scénarios ci-dessus. La totalité des 36 requêtes Bruno n’a pas été rejouée sous Docker. Aucun secret ni mot de passe administrateur n'est inclus dans ce rapport.
 
 CI GitHub Actions : workflow réussi sur le commit `b962614`.

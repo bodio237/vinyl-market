@@ -91,7 +91,7 @@ node --env-file=.env scripts/check-notifications.js
 node --env-file=.env scripts/check-wishlist-admin.js
 ~~~
 
-Les tests utilisent des bases temporaires ; TEST_MONGO_URL permet de configurer l'instance MongoDB pour les tests qui la prennent en charge. Dernier résultat observé avant la mise à jour documentaire : 73 tests Node, 8 scénarios notifications et 14 scénarios favoris/admin réussis (95 au total). Voir [le rapport](docs/tests.md). La CI GitHub Actions a été configurée ; son résultat doit être vérifié sur GitHub.
+Les tests utilisent des bases temporaires ; TEST_MONGO_URL permet de configurer l'instance MongoDB pour les tests qui la prennent en charge. Derniers résultats : 84 tests Node et 35 scénarios complémentaires (119 au total). Voir [le rapport](docs/tests.md). La CI GitHub Actions a réussi sur le commit `b962614`.
 
 La collection Bruno contient les scénarios initiaux et un dossier d'intégration. Utiliser l'environnement Local (3000) ou Docker (3001). Les parcours qui modifient une annonce nécessitent des données de test ; exécuter les requêtes dans l'ordre indiqué, pas toutes indistinctement.
 
@@ -100,14 +100,14 @@ La collection Bruno contient les scénarios initiaux et un dossier d'intégratio
 - API, code source et tests : ce dépôt.
 - Swagger : /api-docs/ et /api-docs.json.
 - [Contrat API](docs/api-contract.md), [décisions d'intégration](docs/integration-decisions.md), [rapport de tests](docs/tests.md).
-- ERD définitif V4 à intégrer après la validation de la branche commune.
+- ERD définitif : [V4 PDF](docs/erd-v4.pdf), [SVG](docs/erd-v4.svg) et [Draw.io](docs/erd-v4.drawio).
 
 <!-- final-validation-s3:start -->
 ## Validation finale du backend (S3)
 
 - [ERD V4 PDF](docs/erd-v4.pdf), [SVG](docs/erd-v4.svg), [Draw.io](docs/erd-v4.drawio) et [description](docs/erd.md).
 - [Rapport des tests](docs/tests.md) : 84 tests automatisés réussis, dont 9 spécifiques au cours S3, et 35 scénarios complémentaires réussis (119 au total cumulé).
-- Docker healthy et Swagger HTTP 200 lors des derniers essais ; CI et parcours Bruno sous Docker à confirmer.
+- Docker healthy, Swagger HTTP 200, CI réussie (commit `b962614`) ; Bruno Docker : 12/12 requêtes du dossier Integration finale, parcours de vente vérifié manuellement.
 
 Nous avons choisi les JWT transmis dans l'en-tête Authorization plutôt que les sessions côté serveur. Le middleware authenticate identifie l'utilisateur et les services contrôlent les droits et les champs autorisés. Les refresh tokens sont hachés, renouvelés et révocables.
 <!-- final-validation-s3:end -->
