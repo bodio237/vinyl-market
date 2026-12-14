@@ -1,0 +1,28 @@
+meta {
+  name: Update Record
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/records/{{recordId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "price": 45
+  }
+}
+
+tests {
+  test("Record updated", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().price).to.equal(45);
+  });
+}

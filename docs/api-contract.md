@@ -1,4 +1,4 @@
-﻿# VinylMarket - Conventions communes
+# VinylMarket - Conventions communes
 
 ## Repartition du travail
 
@@ -24,7 +24,7 @@ Verification du serveur : GET /health
 
 Authorization: Bearer <accessToken>
 
-Le middleware requireAuth fournit :
+Le middleware authenticate fournit :
 - req.user.id
 - req.user.role
 
@@ -41,7 +41,7 @@ Record.seller reference User.
 Offer.buyer reference User.
 Les offres sont integrees dans les documents Record.
 Les identifiants sont des ObjectId.
-Les prix sont exprimes en euros avec deux decimales maximum.
+Les prix et les offres sont exprimes en euros, normalises a deux decimales maximum, entre 0.01 et 10000 euros. Les filtres acceptent egalement zero.
 
 Statuts Record : for_sale, sold.
 Statuts Offer : pending, accepted, rejected.
@@ -61,6 +61,9 @@ Donnees des evenements :
 - buyerId
 - sellerId
 - amount
+- recordTitle
+- occurredAt (ISO 8601)
+- version (1)
 
 Les evenements sont emis apres confirmation de l'ecriture en base.
 
@@ -84,3 +87,35 @@ feature/auth : Danielle
 Integration par Pull Requests.
 
 Ne jamais publier .env ni node_modules.
+
+## Contrat du bus d'evenements V1
+
+Les services publient les evenements avec eventBus.publish().
+
+Les consommateurs peuvent utiliser eventBus.subscribe(),
+qui retourne une fonction de desabonnement.
+
+Les erreurs synchrones et asynchrones des listeners sont
+isolees et journalisees.
+
+Les evenements restent emis uniquement apres la reussite
+des operations MongoDB.
+
+Les montants des evenements sont exprimes en euros.
+
+Le bus est interne au processus Node.js. Il ne garantit
+pas une livraison persistante en cas d'arret du serveur.
+
+## Limitation des offres
+
+- Une seule offre pending par acheteur et par annonce.
+- Maximum 50 offres au total par annonce.
+- Nouvelle offre possible apres un refus si le plafond le permet.
+- Verification atomique dans MongoDB.
+- HTTP 409 si une limite est atteinte.
+
+## Contrat après fusion finale
+
+Les réponses register et login incluent user, token (JWT) et refreshToken. PATCH /api/auth/me accepte uniquement username et email. POST /api/auth/refresh reçoit refreshToken et renvoie une nouvelle session ; le token précédent est révoqué. POST /api/auth/logout reçoit refreshToken et renvoie 204 ; le JWT déjà émis reste utilisable jusqu’à expiration. Le refresh dispose d’un limiteur de 20 tentatives par IP sur 15 minutes.
+
+Routes privées supplémentaires : GET /api/notifications, PATCH /api/notifications/read-all et /api/notifications/:id/read ; GET /api/wishlist, POST et DELETE /api/wishlist/:recordId. Routes administrateur : GET /api/admin/records, PATCH /api/admin/records/:id/hide et /unhide. La suppression physique d’une annonce nettoie aussi les favoris associés ; la modération utilise isHidden. Voir Swagger pour les méthodes, paramètres et statuts.

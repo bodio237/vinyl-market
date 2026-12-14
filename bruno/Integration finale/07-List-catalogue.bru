@@ -1,0 +1,15 @@
+meta {
+  name: List-catalogue
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/records?limit=1
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.getStatus() !== 200) throw new Error('Expected HTTP 200, got '+res.getStatus()); const b=res.getBody(); if (!Array.isArray(b)||!b.length) throw Error('Run demo seed first'); bru.setVar('finalRecordId',b[0]._id);
+}

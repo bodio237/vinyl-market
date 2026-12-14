@@ -1,0 +1,22 @@
+meta {
+  name: My Records
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/records/mine
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("My records retrieved", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().some(r => r._id === bru.getVar("recordId"))).to.equal(true);
+  });
+}

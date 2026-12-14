@@ -1,0 +1,27 @@
+meta {
+  name: Forbidden Update
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{baseUrl}}/api/records/{{recordId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{buyerToken}}
+}
+
+body:json {
+  {
+    "price": 10
+  }
+}
+
+tests {
+  test("Only owner can update record", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

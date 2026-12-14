@@ -1,0 +1,25 @@
+meta {
+  name: Upload Cover
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/records/{{recordId}}/cover
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:multipart-form {
+  cover: @file(Media/test-cover.png)
+}
+
+tests {
+  test("Cover uploaded", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

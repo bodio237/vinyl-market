@@ -1,0 +1,26 @@
+meta {
+  name: Verify Cover
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/records/{{recordId}}
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.getStatus() === 200 && res.getBody().coverImage) {
+    const filename = res.getBody().coverImage.split("/").pop();
+    bru.setVar("coverFilename", filename);
+  }
+}
+
+tests {
+  test("Record has a cover", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().coverImage).to.be.a("string");
+    expect(res.getBody().coverImage).not.to.be.empty;
+  });
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Add-favorite
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/wishlist/{{finalRecordId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{finalToken}}
+}
+
+script:post-response {
+  if (res.getStatus() !== 201) throw new Error('Expected HTTP 201, got '+res.getStatus());
+}

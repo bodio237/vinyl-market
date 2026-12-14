@@ -1,0 +1,18 @@
+meta {
+  name: Record Details
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/records/{{recordId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Record details retrieved", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()._id).to.equal(bru.getVar("recordId"));
+  });
+}

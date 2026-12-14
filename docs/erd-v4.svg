@@ -1,0 +1,392 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1310" viewBox="0 0 1780 1310" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1780" height="1310" fill="#fff"/>
+<text x="40" y="44" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">VinylMarket : diagramme entité-association (V4)</text>
+<text x="40" y="68" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">MongoDB 8 / Mongoose 9 · 5 collections + 1 sous-document intégré (Offer) · ISEN Nantes, M2 Web Node.js · modèles vérifiés dans le commit a92e578 (integration/final-backend) · 14 décembre 2026</text>
+<line x1="40" y1="82" x2="1740" y2="82" stroke="#DCE3EB" stroke-width="1"/>
+<polyline points="250,400 250,340" fill="none" stroke="#4A5563" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="257" y="389.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">1</text>
+<text x="257" y="359.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">0..N</text>
+<rect x="253" y="363" width="42" height="15" fill="#fff"/>
+<text x="256" y="374" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#4A5563" font-weight="normal" font-style="italic" text-anchor="start">userId</text>
+<polyline points="460,430 500,430 500,170 560,170" fill="none" stroke="#4A5563" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="480.0" y="424" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">1</text>
+<text x="540.0" y="164" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">0..N</text>
+<polyline points="460,460 530,460 530,326 1080,326" fill="none" stroke="#4A5563" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="480.0" y="454" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">1</text>
+<text x="1060.0" y="320" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">0..N</text>
+<rect x="767" y="309" width="42" height="15" fill="#fff"/>
+<text x="770" y="320" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#4A5563" font-weight="normal" font-style="italic" text-anchor="start">seller</text>
+<polyline points="460,490 560,490" fill="none" stroke="#4A5563" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="480.0" y="484" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">1</text>
+<text x="540.0" y="484" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">0..N</text>
+<polyline points="980,170 1080,170" fill="none" stroke="#4A5563" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1000.0" y="164" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">0..N</text>
+<text x="1060.0" y="164" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">1</text>
+<polyline points="980,460 1080,460" fill="none" stroke="#4A5563" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1000.0" y="454" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">0..N</text>
+<text x="1060.0" y="454" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">1</text>
+<polyline points="770,686 770,730 1080,730" fill="none" stroke="#6B7785" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="miter"/>
+<text x="777" y="705.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">0..N</text>
+<text x="1060.0" y="724" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">1</text>
+<rect x="787" y="713" width="221" height="15" fill="#fff"/>
+<text x="790" y="724" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">référence logique (recordId + offerId)</text>
+<polyline points="1310,582 1310,670" fill="none" stroke="#2F5D8C" stroke-width="1.5" stroke-linejoin="miter"/>
+<polygon points="1310.0,582.0 1305.0,589.0 1310.0,596.0 1315.0,589.0" fill="#2F5D8C" stroke="#2F5D8C"/>
+<text x="1317" y="615.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">1</text>
+<text x="1317" y="659.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">0..N</text>
+<rect x="1315" y="619" width="53" height="15" fill="#fff"/>
+<text x="1318" y="630" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#2F5D8C" font-weight="normal" font-style="italic" text-anchor="start">offers[]</text>
+<polyline points="250,620 250,974 1400,974 1400,912" fill="none" stroke="#4A5563" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="257" y="639.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">1</text>
+<text x="1407" y="931.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">0..N</text>
+<rect x="777" y="957" width="36" height="15" fill="#fff"/>
+<text x="780" y="968" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#4A5563" font-weight="normal" font-style="italic" text-anchor="start">buyer</text>
+<polyline points="1540,439 1590,439 1590,725 1540,725" fill="none" stroke="#2F5D8C" stroke-width="1.5" stroke-dasharray="2 3 8 3" stroke-linejoin="miter"/>
+<text x="1566" y="433" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">1</text>
+<text x="1574" y="719" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="middle">0..1</text>
+<text x="1600" y="578" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#2F5D8C" font-weight="normal" font-style="italic" text-anchor="start">acceptedOfferId ∈ offers</text>
+<text x="1600" y="592" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#2F5D8C" font-weight="normal" font-style="italic" text-anchor="start">réf. interne · 0..1</text>
+<path d="M1549,721 L1540,725 L1549,729" fill="none" stroke="#2F5D8C" stroke-width="1.5"/>
+<g id="ent_User">
+<rect x="40" y="400" width="420" height="220" fill="#fff" stroke="#5B4B8A" stroke-width="1.5"/>
+<rect x="40" y="400" width="420" height="44" fill="#5B4B8A" stroke="#5B4B8A" stroke-width="1.5"/>
+<text x="52" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#fff" font-weight="bold" font-style="normal" text-anchor="start">User</text>
+<text x="52" y="436" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#DDE6F0" font-weight="normal" font-style="normal" text-anchor="start">collection : users · partie B</text>
+<line x1="40" y1="466" x2="460" y2="466" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="459" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">PK</text>
+<text x="92" y="459" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">_id</text>
+<text x="216" y="459" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="306" y="459" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<line x1="40" y1="488" x2="460" y2="488" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="481" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">UQ</text>
+<text x="92" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">username</text>
+<text x="216" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="306" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · unique · trim</text>
+<line x1="40" y1="510" x2="460" y2="510" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="503" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">UQ</text>
+<text x="92" y="503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">email</text>
+<text x="216" y="503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="306" y="503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · unique · normalisé</text>
+<line x1="40" y1="532" x2="460" y2="532" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="525" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="92" y="525" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">passwordHash</text>
+<text x="216" y="525" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="306" y="525" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · jamais exposé</text>
+<rect x="40" y="532" width="420" height="22" fill="#FFF4D9"/>
+<line x1="40" y1="554" x2="460" y2="554" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="547" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="92" y="547" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">role</text>
+<text x="216" y="547" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="306" y="547" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">enum user|admin · déf. user</text>
+<line x1="40" y1="576" x2="460" y2="576" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="569" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="92" y="569" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">createdAt</text>
+<text x="216" y="569" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="306" y="569" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto (timestamps)</text>
+<line x1="40" y1="598" x2="460" y2="598" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="591" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="92" y="591" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">updatedAt</text>
+<text x="216" y="591" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="306" y="591" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto (timestamps)</text>
+<rect x="40" y="598" width="420" height="22" fill="#F4F6F9"/>
+<text x="50" y="613" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">index : username unique · email unique · pas de suppression de compte</text>
+</g>
+<g id="ent_RefreshToken">
+<rect x="40" y="120" width="420" height="220" fill="#fff" stroke="#5B4B8A" stroke-width="1.5"/>
+<rect x="40" y="120" width="420" height="44" fill="#5B4B8A" stroke="#5B4B8A" stroke-width="1.5"/>
+<text x="52" y="140" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#fff" font-weight="bold" font-style="normal" text-anchor="start">RefreshToken</text>
+<text x="52" y="156" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#DDE6F0" font-weight="normal" font-style="normal" text-anchor="start">collection : refreshtokens · partie B</text>
+<rect x="396" y="131" width="52" height="18" fill="#FFE7A8" stroke="#B8860B" stroke-width="0.8"/>
+<text x="422" y="144" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#7A5600" font-weight="bold" font-style="normal" text-anchor="middle">EXTRA</text>
+<line x1="40" y1="186" x2="460" y2="186" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="179" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">PK</text>
+<text x="92" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">_id</text>
+<text x="216" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="306" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<line x1="40" y1="208" x2="460" y2="208" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="201" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">FK</text>
+<text x="92" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">userId</text>
+<text x="216" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="306" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis → User · indexé</text>
+<line x1="40" y1="230" x2="460" y2="230" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="223" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">UQ</text>
+<text x="92" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">tokenHash</text>
+<text x="216" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="306" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · unique · SHA-256</text>
+<line x1="40" y1="252" x2="460" y2="252" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="245" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">TTL</text>
+<text x="92" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">expiresAt</text>
+<text x="216" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="306" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · index TTL</text>
+<line x1="40" y1="274" x2="460" y2="274" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="267" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="92" y="267" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">revokedAt</text>
+<text x="216" y="267" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date | null</text>
+<text x="306" y="267" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">défaut null</text>
+<line x1="40" y1="296" x2="460" y2="296" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="48" y="289" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="92" y="289" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">createdAt</text>
+<text x="216" y="289" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="306" y="289" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<rect x="40" y="296" width="420" height="22" fill="#F4F6F9"/>
+<text x="50" y="311" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">index : userId · tokenHash unique · TTL expiresAt (expireAfterSeconds: 0)</text>
+<rect x="40" y="318" width="420" height="22" fill="#F4F6F9"/>
+<text x="50" y="333" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">expiration 7 jours · rotation : l&#x27;ancien jeton reçoit revokedAt</text>
+</g>
+<g id="ent_Wishlist">
+<rect x="560" y="120" width="420" height="176" fill="#fff" stroke="#5B4B8A" stroke-width="1.5"/>
+<rect x="560" y="120" width="420" height="44" fill="#5B4B8A" stroke="#5B4B8A" stroke-width="1.5"/>
+<text x="572" y="140" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#fff" font-weight="bold" font-style="normal" text-anchor="start">Wishlist</text>
+<text x="572" y="156" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#DDE6F0" font-weight="normal" font-style="normal" text-anchor="start">collection : wishlists · partie B</text>
+<rect x="916" y="131" width="52" height="18" fill="#FFE7A8" stroke="#B8860B" stroke-width="0.8"/>
+<text x="942" y="144" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#7A5600" font-weight="bold" font-style="normal" text-anchor="middle">EXTRA</text>
+<line x1="560" y1="186" x2="980" y2="186" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="179" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">PK</text>
+<text x="612" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">_id</text>
+<text x="736" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="826" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<line x1="560" y1="208" x2="980" y2="208" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="201" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">FK</text>
+<text x="612" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">userId</text>
+<text x="736" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="826" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis → User</text>
+<line x1="560" y1="230" x2="980" y2="230" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="223" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">FK</text>
+<text x="612" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">recordId</text>
+<text x="736" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="826" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis → Record</text>
+<line x1="560" y1="252" x2="980" y2="252" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="245" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="612" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">createdAt</text>
+<text x="736" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="826" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<rect x="560" y="252" width="420" height="22" fill="#F4F6F9"/>
+<text x="570" y="267" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">index unique composé (userId, recordId)</text>
+<rect x="560" y="274" width="420" height="22" fill="#F4F6F9"/>
+<text x="570" y="289" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">purge best-effort à la suppression d&#x27;une annonce (sans transaction)</text>
+</g>
+<g id="ent_Notification">
+<rect x="560" y="400" width="420" height="286" fill="#fff" stroke="#5B4B8A" stroke-width="1.5"/>
+<rect x="560" y="400" width="420" height="44" fill="#5B4B8A" stroke="#5B4B8A" stroke-width="1.5"/>
+<text x="572" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#fff" font-weight="bold" font-style="normal" text-anchor="start">Notification</text>
+<text x="572" y="436" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#DDE6F0" font-weight="normal" font-style="normal" text-anchor="start">collection : notifications · partie B</text>
+<rect x="916" y="411" width="52" height="18" fill="#FFE7A8" stroke="#B8860B" stroke-width="0.8"/>
+<text x="942" y="424" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#7A5600" font-weight="bold" font-style="normal" text-anchor="middle">EXTRA</text>
+<line x1="560" y1="466" x2="980" y2="466" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="459" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">PK</text>
+<text x="612" y="459" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">_id</text>
+<text x="736" y="459" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="826" y="459" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<line x1="560" y1="488" x2="980" y2="488" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="481" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">FK</text>
+<text x="612" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">userId</text>
+<text x="736" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="826" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis → User</text>
+<line x1="560" y1="510" x2="980" y2="510" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="503" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">FK</text>
+<text x="612" y="503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">recordId</text>
+<text x="736" y="503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="826" y="503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis (offer.*) → Record</text>
+<line x1="560" y1="532" x2="980" y2="532" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="525" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start">REF</text>
+<text x="612" y="525" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">offerId</text>
+<text x="736" y="525" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="826" y="525" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · réf. logique</text>
+<line x1="560" y1="554" x2="980" y2="554" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="547" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="612" y="547" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">type</text>
+<text x="736" y="547" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="826" y="547" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">enum · 3 valeurs (voir bas)</text>
+<line x1="560" y1="576" x2="980" y2="576" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="569" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="612" y="569" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">message</text>
+<text x="736" y="569" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="826" y="569" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis</text>
+<line x1="560" y1="598" x2="980" y2="598" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="591" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="612" y="591" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">isRead</text>
+<text x="736" y="591" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Boolean</text>
+<text x="826" y="591" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">défaut false</text>
+<line x1="560" y1="620" x2="980" y2="620" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="568" y="613" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#5B4B8A" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="612" y="613" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">createdAt</text>
+<text x="736" y="613" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="826" y="613" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<rect x="560" y="620" width="420" height="22" fill="#F4F6F9"/>
+<text x="570" y="635" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">type ∈ { offer.created, offer.accepted, offer.rejected }</text>
+<rect x="560" y="642" width="420" height="22" fill="#F4F6F9"/>
+<text x="570" y="657" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">recordId et offerId requis pour ces 3 types · historique conservé</text>
+<rect x="560" y="664" width="420" height="22" fill="#F4F6F9"/>
+<text x="570" y="679" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">index (userId, isRead, createdAt ↓) · pas de updatedAt</text>
+</g>
+<g id="ent_Record">
+<rect x="1080" y="120" width="460" height="462" fill="#fff" stroke="#2F5D8C" stroke-width="1.5"/>
+<rect x="1080" y="120" width="460" height="44" fill="#2F5D8C" stroke="#2F5D8C" stroke-width="1.5"/>
+<text x="1092" y="140" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#fff" font-weight="bold" font-style="normal" text-anchor="start">Record</text>
+<text x="1092" y="156" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#DDE6F0" font-weight="normal" font-style="normal" text-anchor="start">collection : records · partie A</text>
+<line x1="1080" y1="186" x2="1540" y2="186" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="179" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">PK</text>
+<text x="1132" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">_id</text>
+<text x="1256" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="1346" y="179" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto</text>
+<line x1="1080" y1="208" x2="1540" y2="208" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="201" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">title</text>
+<text x="1256" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="1346" y="201" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · trim</text>
+<line x1="1080" y1="230" x2="1540" y2="230" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="223" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">IDX</text>
+<text x="1132" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">artist</text>
+<text x="1256" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="1346" y="223" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · indexé</text>
+<line x1="1080" y1="252" x2="1540" y2="252" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="245" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">genre</text>
+<text x="1256" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="1346" y="245" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis</text>
+<line x1="1080" y1="274" x2="1540" y2="274" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="267" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="267" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">year</text>
+<text x="1256" y="267" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Number</text>
+<text x="1346" y="267" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">optionnel · entier 1900–année en cours</text>
+<line x1="1080" y1="296" x2="1540" y2="296" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="289" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="289" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">condition</text>
+<text x="1256" y="289" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="1346" y="289" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">enum M|NM|VG+|VG|G · requis</text>
+<line x1="1080" y1="318" x2="1540" y2="318" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="311" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="311" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">price</text>
+<text x="1256" y="311" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Number (€)</text>
+<text x="1346" y="311" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · 0,01–10 000 · 2 déc.</text>
+<line x1="1080" y1="340" x2="1540" y2="340" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="333" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="333" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">description</text>
+<text x="1256" y="333" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="1346" y="333" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">optionnel · défaut vide</text>
+<rect x="1080" y="340" width="460" height="22" fill="#FFF4D9"/>
+<line x1="1080" y1="362" x2="1540" y2="362" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="355" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="355" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">coverImage</text>
+<text x="1256" y="355" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String | null</text>
+<text x="1346" y="355" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">optionnel · /uploads/&lt;uuid&gt;.ext</text>
+<line x1="1080" y1="384" x2="1540" y2="384" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="377" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">FK</text>
+<text x="1132" y="377" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">seller</text>
+<text x="1256" y="377" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="1346" y="377" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis → User</text>
+<line x1="1080" y1="406" x2="1540" y2="406" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="399" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="399" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">status</text>
+<text x="1256" y="399" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="1346" y="399" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">enum for_sale|sold · déf. for_sale</text>
+<line x1="1080" y1="428" x2="1540" y2="428" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="421" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">EMB</text>
+<text x="1132" y="421" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">offers</text>
+<text x="1256" y="421" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Array&lt;Offer&gt;</text>
+<text x="1346" y="421" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">sous-documents · déf. []</text>
+<line x1="1080" y1="450" x2="1540" y2="450" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="443" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">INT</text>
+<text x="1132" y="443" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">acceptedOfferId</text>
+<text x="1256" y="443" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId | null</text>
+<text x="1346" y="443" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">∈ offers[]._id · 0..1 · déf. null</text>
+<rect x="1080" y="450" width="460" height="22" fill="#FFF4D9"/>
+<line x1="1080" y1="472" x2="1540" y2="472" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="465" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="465" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">isHidden</text>
+<text x="1256" y="465" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Boolean</text>
+<text x="1346" y="465" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">déf. false · modération</text>
+<line x1="1080" y1="494" x2="1540" y2="494" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="487" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="487" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">createdAt</text>
+<text x="1256" y="487" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="1346" y="487" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto (timestamps)</text>
+<line x1="1080" y1="516" x2="1540" y2="516" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="509" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="509" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">updatedAt</text>
+<text x="1256" y="509" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="1346" y="509" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto (timestamps)</text>
+<rect x="1080" y="516" width="460" height="22" fill="#F4F6F9"/>
+<text x="1090" y="531" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">index : artist · text record_text (title, artist, description)</text>
+<rect x="1080" y="538" width="460" height="22" fill="#F4F6F9"/>
+<text x="1090" y="553" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">index : (seller, createdAt ↓) · offers.buyer · offers._id</text>
+<rect x="1080" y="560" width="460" height="22" fill="#F4F6F9"/>
+<text x="1090" y="575" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">acceptedOfferId ∈ offers[]._id : une seule offre acceptée par annonce</text>
+</g>
+<g id="ent_Offer">
+<rect x="1080" y="670" width="460" height="242" fill="#fff" stroke="#2F5D8C" stroke-width="1.5" stroke-dasharray="7 4"/>
+<rect x="1080" y="670" width="460" height="44" fill="#E8F0F8" stroke="#2F5D8C" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="1092" y="690" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">Offer</text>
+<text x="1092" y="706" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#2F5D8C" font-weight="normal" font-style="normal" text-anchor="start">sous-document intégré · Record.offers[]</text>
+<line x1="1080" y1="736" x2="1540" y2="736" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="729" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">PK</text>
+<text x="1132" y="729" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">_id</text>
+<text x="1256" y="729" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="1346" y="729" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">id du sous-document</text>
+<line x1="1080" y1="758" x2="1540" y2="758" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="751" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start">FK</text>
+<text x="1132" y="751" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">buyer</text>
+<text x="1256" y="751" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">ObjectId</text>
+<text x="1346" y="751" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis → User</text>
+<line x1="1080" y1="780" x2="1540" y2="780" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="773" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="773" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">amount</text>
+<text x="1256" y="773" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Number (€)</text>
+<text x="1346" y="773" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">requis · 0,01–10 000 · 2 déc.</text>
+<line x1="1080" y1="802" x2="1540" y2="802" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="795" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="795" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">status</text>
+<text x="1256" y="795" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">String</text>
+<text x="1346" y="795" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">enum 3 valeurs · déf. pending</text>
+<line x1="1080" y1="824" x2="1540" y2="824" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="817" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="817" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">createdAt</text>
+<text x="1256" y="817" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="1346" y="817" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto (timestamps)</text>
+<line x1="1080" y1="846" x2="1540" y2="846" stroke="#DCE3EB" stroke-width="0.8"/>
+<text x="1088" y="839" font-family="Liberation Mono, Courier New, monospace" font-size="10" fill="#2F5D8C" font-weight="bold" font-style="normal" text-anchor="start"></text>
+<text x="1132" y="839" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">updatedAt</text>
+<text x="1256" y="839" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">Date</text>
+<text x="1346" y="839" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">auto (timestamps)</text>
+<rect x="1080" y="846" width="460" height="22" fill="#F4F6F9"/>
+<text x="1090" y="861" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">pas de recordId : porté par le document Record parent</text>
+<rect x="1080" y="868" width="460" height="22" fill="#F4F6F9"/>
+<text x="1090" y="883" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">status ∈ { pending (défaut), accepted, rejected }</text>
+<rect x="1080" y="890" width="460" height="22" fill="#F4F6F9"/>
+<text x="1090" y="905" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">max 50 offres par annonce · 1 offre pending par acheteur (atomique)</text>
+</g>
+<rect x="40" y="1020" width="700" height="250" fill="#fff" stroke="#9AA6B4" stroke-width="1"/>
+<text x="52" y="1042" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">Légende</text>
+<rect x="54" y="1056" width="22" height="13" fill="#2F5D8C" stroke="#2F5D8C"/>
+<text x="84" y="1067" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Partie A : marketplace et transactions</text>
+<rect x="54" y="1078" width="22" height="13" fill="#5B4B8A" stroke="#5B4B8A"/>
+<text x="84" y="1089" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Partie B : utilisateurs, sécurité, temps réel</text>
+<rect x="54" y="1100" width="22" height="13" fill="#FFF4D9" stroke="#B8860B"/>
+<text x="84" y="1111" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Extra · sans marque : fonctionnalité obligatoire</text>
+<rect x="54" y="1122" width="22" height="13" fill="#E8F0F8" stroke="#2F5D8C" stroke-dasharray="4 2"/>
+<text x="84" y="1133" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Sous-document intégré (pas une collection)</text>
+<line x1="400" y1="1063" x2="440" y2="1063" stroke="#4A5563" stroke-width="1.5"/>
+<text x="450" y="1067" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Référence ObjectId entre collections</text>
+<line x1="400" y1="1085" x2="440" y2="1085" stroke="#2F5D8C" stroke-width="1.5"/>
+<polygon points="400.0,1085.0 406.0,1090.0 412.0,1085.0 406.0,1080.0" fill="#2F5D8C" stroke="#2F5D8C"/>
+<text x="450" y="1089" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Composition (sous-document intégré)</text>
+<line x1="400" y1="1107" x2="440" y2="1107" stroke="#6B7785" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="450" y="1111" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Référence logique (couple recordId + offerId)</text>
+<line x1="400" y1="1129" x2="440" y2="1129" stroke="#2F5D8C" stroke-width="1.5" stroke-dasharray="2 3 8 3"/>
+<text x="450" y="1133" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">Référence interne à un document</text>
+<text x="54" y="1162" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">PK clé · FK réf. ObjectId · UQ unique · IDX indexé · TTL expiration auto</text>
+<text x="54" y="1178" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="normal" text-anchor="start">EMB tableau intégré · INT réf. interne · REF réf. logique · 1 = exactement un · 0..N = zéro à plusieurs</text>
+<text x="54" y="1198" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">Les réf. ObjectId ne sont pas des clés étrangères SQL : l&#x27;intégrité est assurée par les services.</text>
+<text x="54" y="1216" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#6B7785" font-weight="normal" font-style="italic" text-anchor="start">Montants (price, amount) : euros, 2 décimales, de 0,01 à 10 000 €.</text>
+<rect x="780" y="1020" width="960" height="250" fill="#fff" stroke="#9AA6B4" stroke-width="1"/>
+<text x="792" y="1042" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" fill="#222B36" font-weight="bold" font-style="normal" text-anchor="start">Règles métier et décisions retenues (V4)</text>
+<text x="794" y="1066" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">1.  Suppression physique restrictive : propriétaire, annonce for_sale et aucune offre (même rejetée). Pas de deletedAt.</text>
+<text x="794" y="1089" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">2.  Après suppression, les favoris liés sont purgés (deleteMany) : nettoyage best-effort, sans transaction multi-collections.</text>
+<text x="794" y="1112" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">3.  Modération : Record.isHidden (défaut false), pilotée par un administrateur ; annonce masquée absente du catalogue et des favoris.</text>
+<text x="794" y="1135" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">4.  Montants en euros, 2 décimales, de 0,01 à 10 000 € : plafond appliqué par le service, le schéma impose seulement min 0,01.</text>
+<text x="794" y="1158" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">5.  Offres intégrées à Record.offers[] : 50 au maximum par annonce, une seule pending par acheteur (contrôle atomique MongoDB).</text>
+<text x="794" y="1181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">6.  Acceptation atomique : status = sold, acceptedOfferId renseigné, les autres offres pending passent à rejected.</text>
+<text x="794" y="1204" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">7.  Notifications conservées : une annonce avec offres ne pouvant pas être supprimée, recordId reste toujours résolvable.</text>
+<text x="794" y="1227" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">8.  Événements V1 (offer.created, offer.accepted, offer.rejected) publiés après l&#x27;écriture en base ; bus interne, non persistant.</text>
+<text x="794" y="1250" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#222B36" font-weight="normal" font-style="normal" text-anchor="start">9.  Refresh tokens : SHA-256, rotation, révocation (revokedAt), expiration à 7 jours. Pas de suppression de compte.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4OTgwZWVmMi0xNTI2LTQ4MTItYmVlYi1iMDE1YTViYzNiNWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOgwJ0sZV6y1ZybZIyuAoCEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNjQ5M2RlYi0wYzQ5LTQ1MDEtYjU4NC01ODUwM2MwOTE3ZDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoHtfvUciK1RaZeY8jn/sxsAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg6nRXOIyo4oeXsU9tT7Bcgrvr13R5DDstbgPHuMYer2akZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGAp2Zq1GJeAHHJal3zHqgEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINPxGBYQoBIgtk0+g3aGXJMPRjmTG5QB8z6vAsxQDAfjZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0Gfd3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg5ODBlZWYyLTE1MjYtNDgxMi1iZWViLWIwMTVhNWJjM2I1Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQzMTRiOTc1LWIyNmMtNGM5Zi04N2QxLTFiNmM3YTg3Nzk1ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDqdFc4jKjih5exT21PsFyCu+vXdHkMOy1uA8e4xh6vZqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwaZewhGWHY1xRdcb1vk6DTBBrmkKvraLt+VeIUx2rVOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggvjNgPeFLkTtY9+nWpJ/gQcyCaPoqZsULm/Snc0CTwGN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLvxXW0szLmOwPZ2QersuKVYGUVoY1/zUJNC9mQ1iGQLBppULoaH81iDOlshB0wzcxIwi2FxCWLq+9jpnvVqtzY=</c2pa:manifest></metadata></svg>

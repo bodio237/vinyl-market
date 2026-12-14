@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130">
+<rect x="0" y="0" width="1600" height="1130" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.6"/>
+<text x="36" y="48" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#17324a" text-anchor="start">VINYLMARKET  /  ERD V3</text>
+<text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#526176" text-anchor="start">MongoDB 8 · Mongoose · ISEN Nantes · 14 décembre 2026</text>
+<text x="1564" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#176b66" text-anchor="end">BRANCHE integration/auth-records</text>
+<text x="1564" y="76" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#526176" text-anchor="end">2 collections intégrées + 1 sous-document · 3 modèles prévus</text>
+<text x="36" y="119" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#176b66" text-anchor="start">01  /  MODÈLES ACTUELLEMENT INTÉGRÉS</text>
+<rect x="36" y="160" width="432" height="413" rx="10" fill="#ffffff" stroke="#176b66" stroke-width="1.6"/>
+<rect x="37" y="161" width="430" height="60" rx="9" fill="#edf6f5" stroke="none" stroke-width="1.6"/>
+<text x="52" y="185" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#176b66" text-anchor="start">User</text>
+<text x="52" y="206" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#176b66" text-anchor="start">Collection users · Partie B</text>
+<text x="51" y="241" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">_id</text>
+<text x="243" y="241" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId · PK</text>
+<text x="51" y="261" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">username</text>
+<text x="243" y="261" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">String · unique</text>
+<text x="51" y="281" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">email</text>
+<text x="243" y="281" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">String · unique</text>
+<text x="51" y="301" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">passwordHash</text>
+<text x="243" y="301" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">String · non exposé</text>
+<text x="51" y="321" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">role</text>
+<text x="243" y="321" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">user | admin</text>
+<text x="51" y="341" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">createdAt</text>
+<text x="243" y="341" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="51" y="361" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">updatedAt</text>
+<text x="243" y="361" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="51" y="388" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">username et email obligatoires, uniques.</text>
+<text x="51" y="406" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">email normalisé en minuscules.</text>
+<text x="51" y="424" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">role par défaut : user.</text>
+<rect x="584" y="160" width="432" height="413" rx="10" fill="#ffffff" stroke="#176b66" stroke-width="1.6"/>
+<rect x="585" y="161" width="430" height="60" rx="9" fill="#edf6f5" stroke="none" stroke-width="1.6"/>
+<text x="600" y="185" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#176b66" text-anchor="start">Record</text>
+<text x="600" y="206" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#176b66" text-anchor="start">Collection records · Partie A</text>
+<text x="599" y="241" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">_id</text>
+<text x="791" y="241" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId · PK</text>
+<text x="599" y="261" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">title / artist / genre</text>
+<text x="791" y="261" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">String · requis</text>
+<text x="599" y="281" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">year</text>
+<text x="791" y="281" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Number · entier, optionnel</text>
+<text x="599" y="301" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">condition</text>
+<text x="791" y="301" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">M | NM | VG+ | VG | G</text>
+<text x="599" y="321" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">price</text>
+<text x="791" y="321" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Number · euros</text>
+<text x="599" y="341" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">description</text>
+<text x="791" y="341" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">String · défaut vide</text>
+<text x="599" y="361" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">coverImage</text>
+<text x="791" y="361" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">String | null</text>
+<text x="599" y="381" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">seller</text>
+<text x="791" y="381" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId → User</text>
+<text x="599" y="401" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">status</text>
+<text x="791" y="401" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">for_sale | sold</text>
+<text x="599" y="421" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">offers</text>
+<text x="791" y="421" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Array&lt;Offer&gt;</text>
+<text x="599" y="441" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">acceptedOfferId</text>
+<text x="791" y="441" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId | null</text>
+<text x="599" y="461" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">isHidden</text>
+<text x="791" y="461" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Boolean · défaut false</text>
+<text x="599" y="481" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">createdAt / updatedAt</text>
+<text x="791" y="481" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="599" y="508" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">acceptedOfferId : référence interne à offers[].</text>
+<text x="599" y="526" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">price : 0,01–10 000 € (validation service).</text>
+<rect x="1132" y="160" width="432" height="413" rx="10" fill="#ffffff" stroke="#176b66" stroke-width="1.6"/>
+<rect x="1133" y="161" width="430" height="60" rx="9" fill="#edf6f5" stroke="none" stroke-width="1.6"/>
+<text x="1148" y="185" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#176b66" text-anchor="start">Offer</text>
+<text x="1148" y="206" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#176b66" text-anchor="start">Sous-document Record.offers[] · Partie A</text>
+<text x="1147" y="241" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">_id</text>
+<text x="1339" y="241" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId · PK interne</text>
+<text x="1147" y="261" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">buyer</text>
+<text x="1339" y="261" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId → User (logique)</text>
+<text x="1147" y="281" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">amount</text>
+<text x="1339" y="281" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Number · euros</text>
+<text x="1147" y="301" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">status</text>
+<text x="1339" y="301" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">pending | accepted | rejected</text>
+<text x="1147" y="321" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">createdAt</text>
+<text x="1339" y="321" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="1147" y="341" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">updatedAt</text>
+<text x="1339" y="341" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="1147" y="368" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">Pas de collection offers ni de recordId.</text>
+<text x="1147" y="386" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">amount : 0,01–10 000 € (validation service).</text>
+<text x="1147" y="404" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">pending par défaut.</text>
+<polyline points="468,260 584,260" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="249" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#25364a" text-anchor="start">1</text>
+<text x="572" y="249" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#25364a" text-anchor="end">0..N</text>
+<text x="526" y="282" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#25364a" text-anchor="middle">publie</text>
+<polyline points="1016,306 1132,306" fill="none" stroke="#176b66" stroke-width="2"/>
+<text x="1026" y="295" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#25364a" text-anchor="start">1</text>
+<text x="1122" y="295" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#25364a" text-anchor="end">0..N</text>
+<text x="1074" y="327" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#176b66" text-anchor="middle">contient</text>
+<polyline points="252,573 252,605 1348,605 1348,573" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="266" y="593" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#25364a" text-anchor="start">1</text>
+<text x="1334" y="593" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#25364a" text-anchor="end">0..N</text>
+<text x="800" y="597" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#25364a" text-anchor="middle">propose (buyer)</text>
+<text x="36" y="643" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#6b7280" text-anchor="start">02  /  MODÈLES DE CONCEPTION V2.1 — À CONFIRMER AVEC DANIELLE</text>
+<rect x="36" y="662" width="432" height="235" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="37" y="663" width="430" height="60" rx="9" fill="#f5f6f8" stroke="none" stroke-width="1.6"/>
+<text x="52" y="687" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#6b7280" text-anchor="start">RefreshToken</text>
+<text x="52" y="708" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">Prévu · collection refreshtokens</text>
+<text x="51" y="743" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">_id / userId</text>
+<text x="243" y="743" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId · userId → User</text>
+<text x="51" y="763" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">tokenHash</text>
+<text x="243" y="763" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">String · unique</text>
+<text x="51" y="783" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">expiresAt</text>
+<text x="243" y="783" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date · TTL prévu</text>
+<text x="51" y="803" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">revokedAt</text>
+<text x="243" y="803" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date | null</text>
+<text x="51" y="823" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">createdAt</text>
+<text x="243" y="823" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="51" y="850" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">Rotation et révocation à confirmer.</text>
+<rect x="584" y="662" width="432" height="235" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="585" y="663" width="430" height="60" rx="9" fill="#f5f6f8" stroke="none" stroke-width="1.6"/>
+<text x="600" y="687" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#6b7280" text-anchor="start">Wishlist</text>
+<text x="600" y="708" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">Prévu · collection wishlists</text>
+<text x="599" y="743" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">_id / userId</text>
+<text x="791" y="743" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId · userId → User</text>
+<text x="599" y="763" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">recordId</text>
+<text x="791" y="763" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId → Record</text>
+<text x="599" y="783" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">createdAt</text>
+<text x="791" y="783" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="599" y="810" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">V2.1 : unicité (userId, recordId).</text>
+<text x="599" y="828" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">Suivi d’artiste et alertes à clarifier.</text>
+<text x="599" y="846" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">Nettoyage lors de la suppression à prévoir.</text>
+<rect x="1132" y="662" width="432" height="235" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="1133" y="663" width="430" height="60" rx="9" fill="#f5f6f8" stroke="none" stroke-width="1.6"/>
+<text x="1148" y="687" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#6b7280" text-anchor="start">Notification</text>
+<text x="1148" y="708" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">Prévu · collection notifications</text>
+<text x="1147" y="743" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">_id / userId</text>
+<text x="1339" y="743" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">ObjectId · userId → User</text>
+<text x="1147" y="763" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">recordId / offerId</text>
+<text x="1339" y="763" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Références logiques</text>
+<text x="1147" y="783" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">type / message</text>
+<text x="1339" y="783" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Événements offer.* / String</text>
+<text x="1147" y="803" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">isRead</text>
+<text x="1339" y="803" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Boolean</text>
+<text x="1147" y="823" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#25364a" text-anchor="start">createdAt</text>
+<text x="1339" y="823" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#46566a" text-anchor="start">Date</text>
+<text x="1147" y="850" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#58677a" text-anchor="start">Contrat V1 : recordTitle, occurredAt, version.</text>
+<rect x="36" y="921" width="1528" height="176" rx="10" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="54" y="950" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#17324a" text-anchor="start">RÈGLES ET INDEX DU BACKEND INTÉGRÉ</text>
+<text x="54" y="978" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• Prix/offres : euros normalisés à 2 décimales ; plafond 10 000 €.</text>
+<text x="54" y="1001" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• 1 offre pending par acheteur et annonce ; 50 offres au total.</text>
+<text x="54" y="1024" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• Suppression physique : annonce disponible sans aucune offre.</text>
+<text x="54" y="1047" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• Acceptation atomique ; autres offres pending rejetées.</text>
+<text x="815" y="978" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• User : index uniques username, email.</text>
+<text x="815" y="1001" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• Record : artist ; text(title, artist, description).</text>
+<text x="815" y="1024" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• Record : (seller, createdAt ↓), offers.buyer, offers._id.</text>
+<text x="815" y="1047" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#25364a" text-anchor="start">• ObjectId = référence logique ; intégrité assurée par les services.</text>
+<text x="36" y="1120" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#526176" text-anchor="start">V3 — état de la branche intégrée, non contractuel pour les modèles prévus. Champs techniques Mongoose (__v) omis.</text>
+</svg>
