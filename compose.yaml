@@ -8,6 +8,8 @@ services:
       NODE_ENV: production
       MONGO_URL: mongodb://mongo:27017/vinylmarket
       UPLOAD_DIR: /app/uploads
+      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET is required}"
+      JWT_EXPIRES_IN: "${JWT_EXPIRES_IN:-1h}"
     depends_on:
       mongo:
         condition: service_healthy
