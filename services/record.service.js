@@ -1,7 +1,9 @@
-﻿const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Record = require('../models/Record');
 const { HttpError } = require('../middlewares/errors');
+const { removeCoverFile } = require('../utils/coverFiles');
 const buildFilters = require('./record.filters');
+const { normalizeMoney } = require('../utils/money');
 
 const conditions = ['M', 'NM', 'VG+', 'VG', 'G'];
 const publicFields = '-offers -acceptedOfferId -__v -isHidden';
@@ -40,14 +42,7 @@ function validate(data, partial = false) {
     }
 
     if (data.price !== undefined) {
-        if (typeof data.price !== 'number' ||
-            !Number.isFinite(data.price) ||
-            data.price < 0.01 ||
-            Math.abs(data.price * 100 - Math.round(data.price * 100)) > 1e-8) {
-            throw new HttpError(400, 'Invalid price');
-        }
-
-        result.price = data.price;
+        result.price = normalizeMoney(data.price, 'price');
     }
 
     if (data.condition !== undefined) {
@@ -180,16 +175,18 @@ async function update(id, data, sellerId) {
 async function remove(id, sellerId) {
     await getOwned(id, sellerId);
 
-    const result = await Record.deleteOne({
+    const removed = await Record.findOneAndDelete({
         _id: id,
         seller: sellerId,
         status: 'for_sale',
         offers: { $size: 0 }
     });
 
-    if (result.deletedCount === 0) {
+    if (!removed) {
         throw new HttpError(409, 'Record cannot be deleted');
     }
+
+    await removeCoverFile(removed.coverImage);
 }
 
 module.exports = { list, getOne, create, update, remove };

@@ -8,8 +8,10 @@ const server = http.createServer(app);
 
 async function start() {
     try {
+        require('./middlewares/security').validateJwtSecret();
         await connectDB();
         await Record.init();
+        await require('./models/user.model').init();
 
         console.log('Record indexes ready');
 

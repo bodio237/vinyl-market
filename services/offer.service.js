@@ -1,6 +1,9 @@
-﻿const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Record = require('../models/Record');
+
+const MAX_OFFERS_PER_RECORD = 50;
 const eventBus = require('../events/eventBus');
+const { normalizeMoney } = require('../utils/money');
 const { HttpError } = require('../middlewares/errors');
 
 function checkUser(userId) {
@@ -15,14 +18,7 @@ function checkId(id) {
     }
 }
 
-function validateAmount(amount) {
-    if (typeof amount !== 'number' ||
-        !Number.isFinite(amount) ||
-        amount < 0.01 ||
-        Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-8) {
-        throw new HttpError(400, 'Invalid offer amount');
-    }
-}
+
 
 function formatOffer(record, offer, status = offer.status,
     updatedAt = offer.updatedAt) {
@@ -41,19 +37,18 @@ function formatOffer(record, offer, status = offer.status,
 
 function publish(type, offer) {
     const payload = {
+        version: 1,
         type,
         offerId: offer.offerId,
         recordId: offer.recordId,
+        recordTitle: offer.recordTitle,
         buyerId: offer.buyerId,
         sellerId: offer.sellerId,
-        amount: offer.amount
+        amount: offer.amount,
+        occurredAt: new Date(offer.updatedAt).toISOString()
     };
 
-    try {
-        eventBus.emit(type, payload);
-    } catch (error) {
-        console.error('Event error:', error.message);
-    }
+    eventBus.publish(type, payload);
 }
 
 async function create(recordId, buyerId, data) {
@@ -66,14 +61,14 @@ async function create(recordId, buyerId, data) {
         throw new HttpError(400, 'Invalid request body');
     }
 
-    validateAmount(data.amount);
+    const amount = normalizeMoney(data.amount, 'offer amount');
 
     const now = new Date();
 
     const offer = {
         _id: new mongoose.Types.ObjectId(),
         buyer: buyerId,
-        amount: data.amount,
+        amount,
         status: 'pending',
         createdAt: now,
         updatedAt: now
@@ -84,7 +79,20 @@ async function create(recordId, buyerId, data) {
             _id: recordId,
             seller: { $ne: buyerId },
             status: 'for_sale',
-            isHidden: false
+            isHidden: false,
+            $nor: [
+                {
+                    offers: {
+                        $elemMatch: {
+                            buyer: buyerId,
+                            status: 'pending'
+                        }
+                    }
+                }
+            ],
+            ['offers.' + (MAX_OFFERS_PER_RECORD - 1)]: {
+                $exists: false
+            }
         },
         { $push: { offers: offer } },
         { returnDocument: 'after', runValidators: true }
@@ -102,6 +110,21 @@ async function create(recordId, buyerId, data) {
 
         if (String(existing.seller) === String(buyerId)) {
             throw new HttpError(403, 'Cannot bid on your own record');
+        }
+
+        if (existing.status !== 'for_sale') {
+            throw new HttpError(409, 'Record is not available');
+        }
+
+        if (existing.offers.length >= MAX_OFFERS_PER_RECORD) {
+            throw new HttpError(409, 'Maximum number of offers reached');
+        }
+
+        if (existing.offers.some(offer =>
+            String(offer.buyer) === String(buyerId) &&
+            offer.status === 'pending'
+        )) {
+            throw new HttpError(409, 'You already have a pending offer');
         }
 
         throw new HttpError(409, 'Record is not available');

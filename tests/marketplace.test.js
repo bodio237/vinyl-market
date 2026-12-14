@@ -27,7 +27,7 @@ function recordData() {
 }
 
 before(async () => {
-    await mongoose.connect('mongodb://127.0.0.1:27017', {
+    await mongoose.connect(process.env.TEST_MONGO_URL || 'mongodb://127.0.0.1:27017', {
         dbName
     });
 });

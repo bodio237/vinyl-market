@@ -78,4 +78,9 @@ recordSchema.index({
     default_language: 'none'
 });
 
+// Lookup indexes for personal listings and embedded offers.
+recordSchema.index({ seller: 1, createdAt: -1 });
+recordSchema.index({ 'offers.buyer': 1 });
+recordSchema.index({ 'offers._id': 1 });
+
 module.exports = mongoose.model('Record', recordSchema);

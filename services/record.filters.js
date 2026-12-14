@@ -1,4 +1,6 @@
-﻿const { HttpError } = require('../middlewares/errors');
+const { HttpError } = require('../middlewares/errors');
+
+const { readPrice } = require('../utils/money');
 
 const conditions = ['M', 'NM', 'VG+', 'VG', 'G'];
 
@@ -14,17 +16,7 @@ function readString(value, field) {
     return value.trim();
 }
 
-function readPrice(value, field) {
-    const text = readString(value, field);
-    const number = Number(text);
 
-    if (!/^\d+(\.\d{1,2})?$/.test(text) ||
-        !Number.isFinite(number)) {
-        throw new HttpError(400, `Invalid ${field}`);
-    }
-
-    return number;
-}
 
 function readInteger(value, field, min, max) {
     const text = readString(value, field);

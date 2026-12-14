@@ -1,4 +1,4 @@
-﻿const str = { type: 'string' };
+const str = { type: 'string' };
 const num = { type: 'number' };
 const int = { type: 'integer' };
 
@@ -208,3 +208,99 @@ Object.assign(module.exports.paths, {
 module.exports.paths['/api/auth/login'].post.responses[401] = {
     description: 'Invalid credentials'
 };
+
+// Documentation enrichment - phase 11.12
+;(function enrich(spec) {
+    const p = spec.paths;
+    const methods = {
+        '/health': ['get'], '/api/auth/register': ['post'], '/api/auth/login': ['post'], '/api/auth/me': ['get'],
+        '/api/records': ['get','post'], '/api/records/mine': ['get'], '/api/records/{id}': ['get','patch','delete'],
+        '/api/records/{id}/offers': ['post'], '/api/offers/sent': ['get'], '/api/offers/received': ['get'],
+        '/api/offers/{id}/accept': ['patch'], '/api/offers/{id}/reject': ['patch'], '/api/records/{id}/cover': ['post'], '/uploads/{filename}': ['get']
+    };
+    for (const [url, verbs] of Object.entries(methods)) for (const verb of verbs) {
+        if (!p?.[url]?.[verb]?.responses) throw new Error('Missing OpenAPI operation: '+verb+' '+url);
+    }
+    const str = {type:'string'};
+    const id = {type:'string',pattern:'^[a-fA-F0-9]{24}$',example:'000000000000000000000101'};
+    const money = {type:'number',minimum:0.01,maximum:10000,multipleOf:0.01,example:40.5};
+    const date = {type:'string',format:'date-time'};
+    const condition = {type:'string',enum:['M','NM','VG+','VG','G']};
+    const ref = name => ({$ref:'#/components/schemas/'+name});
+    const arr = name => ({type:'array',items:ref(name)});
+    const json = schema => ({'application/json':{schema}});
+    spec.components ||= {};
+    spec.components.schemas ||= {};
+    Object.assign(spec.components.schemas, {
+        VmError: {type:'object',required:['error'],properties:{error:str},example:{error:'Authentication required'}},
+        VmUser: {type:'object',required:['_id','username','email','role'],properties:{_id:id,username:str,email:{type:'string',format:'email'},role:{type:'string',enum:['user','admin']}}},
+        VmSession: {type:'object',required:['user','token'],properties:{user:ref('VmUser'),token:{type:'string',description:'JWT access token'}}},
+        VmRecordInput: {type:'object',required:['title','artist','genre','condition','price'],additionalProperties:false,properties:{title:str,artist:str,genre:str,condition,price:money,year:{type:'integer',minimum:1900},description:str},example:{title:'Rumours',artist:'Fleetwood Mac',genre:'Rock',condition:'NM',price:35,year:1977}},
+        VmRecordPatch: {type:'object',minProperties:1,additionalProperties:false,properties:{title:str,artist:str,genre:str,condition,price:money,year:{type:'integer',minimum:1900},description:str},example:{price:32.5}},
+        VmRecord: {type:'object',properties:{_id:id,title:str,artist:str,genre:str,condition,price:money,year:{type:'integer'},description:str,coverImage:{type:'string',nullable:true,example:'/uploads/example.png'},seller:id,status:{type:'string',enum:['for_sale','sold']},createdAt:date,updatedAt:date}},
+        VmOffer: {type:'object',properties:{offerId:id,recordId:id,recordTitle:str,buyerId:id,sellerId:id,amount:money,status:{type:'string',enum:['pending','accepted','rejected']},createdAt:date,updatedAt:date}},
+        VmOfferInput: {type:'object',required:['amount'],additionalProperties:false,properties:{amount:money},example:{amount:40}}
+    });
+    const op = (url,verb) => p[url][verb];
+    const response = (url,verb,code,schema,description) => {
+        const r = op(url,verb).responses;
+        r[code] = {...r[code],description,content:json(schema)};
+    };
+    const body = (url,verb,name) => {
+        const o=op(url,verb);
+        o.requestBody={...o.requestBody,required:true,content:json(ref(name))};
+    };
+    const descriptions={400:'Invalid request or validation error',401:'Missing or invalid authentication',403:'Forbidden operation',404:'Resource not found',409:'Conflict with current resource state',413:'Request body or upload too large',415:'Unsupported image format',429:'Too many authentication requests',500:'Internal server error'};
+    for (const [url, verbs] of Object.entries(methods)) for (const verb of verbs) {
+        const o=op(url,verb);
+        for (const [code,r] of Object.entries(o.responses)) if (+code>=400 && !r.$ref) {
+            r.content=json(ref('VmError'));
+        }
+        if (url !== '/uploads/{filename}') for (const code of [500]) o.responses[code] ||= {description:descriptions[code],content:json(ref('VmError'))};
+    }
+    function errors(url,verb,codes) {
+        const r=op(url,verb).responses;
+        for (const code of codes) r[code]={...r[code],description:descriptions[code],content:json(ref('VmError'))};
+    }
+    response('/health','get',200,{type:'object',properties:{status:{type:'string',example:'ok'}}},'Server is available');
+    response('/api/auth/register','post',201,ref('VmSession'),'Account created');
+    response('/api/auth/login','post',200,ref('VmSession'),'Authenticated');
+    response('/api/auth/me','get',200,ref('VmUser'),'Current user');
+    errors('/api/auth/register','post',[400,409,413,429]); errors('/api/auth/login','post',[400,401,413,429]);
+    errors('/api/auth/me','get',[401]);
+    response('/api/records','get',200,arr('VmRecord'),'Public catalogue page');
+    response('/api/records/mine','get',200,arr('VmRecord'),'Current user records');
+    response('/api/records','post',201,ref('VmRecord'),'Record created');
+    response('/api/records/{id}','get',200,ref('VmRecord'),'Public record');
+    response('/api/records/{id}','patch',200,ref('VmRecord'),'Record updated');
+    body('/api/records','post','VmRecordInput'); body('/api/records/{id}','patch','VmRecordPatch');
+    const del=op('/api/records/{id}','delete');
+    del.description='Owner only. Physical deletion is allowed only for a for_sale record with no offers. Its cover is cleaned up after deletion.';
+    del.responses[204]={description:'Record deleted; no response body'};
+    errors('/api/records/{id}','delete',[400,401,403,404,409]);
+    errors('/api/records/{id}','patch',[400,401,403,404,409,413]);
+    errors('/api/records','post',[400,401,413]);
+    errors('/api/records','get',[400]);
+    const listing=op('/api/records','get');
+    listing.responses[200].headers ||= {};
+    for (const [name,description] of Object.entries({'X-Total-Count':'Total matching records','X-Page':'Current page','X-Limit':'Page size','X-Total-Pages':'Total pages'})) listing.responses[200].headers[name]={description,schema:{type:'integer',minimum:0}};
+    for (const param of listing.parameters || []) {
+        if (param.in==='query' && ['minPrice','maxPrice'].includes(param.name)) param.schema={...param.schema,type:'number',minimum:0,maximum:10000,multipleOf:0.01};
+        if (param.in==='query' && param.name==='page') param.schema={...param.schema,type:'integer',minimum:1,maximum:10000,default:1};
+        if (param.in==='query' && param.name==='limit') param.schema={...param.schema,type:'integer',minimum:1,maximum:100,default:20};
+    }
+    response('/api/records/{id}/offers','post',201,ref('VmOffer'),'Offer created');
+    body('/api/records/{id}/offers','post','VmOfferInput');
+    op('/api/records/{id}/offers','post').description='Authenticated buyer; one pending offer per buyer and record, maximum 50 offers total per record. A new offer after rejection is allowed below the cap.';
+    errors('/api/records/{id}/offers','post',[400,401,403,404,409,413]);
+    for (const url of ['/api/offers/sent','/api/offers/received']) response(url,'get',200,arr('VmOffer'),'Offers visible to the authenticated user');
+    for (const action of ['accept','reject']) {
+        const url='/api/offers/{id}/'+action;
+        response(url,'patch',200,ref('VmOffer'),'Offer '+(action==='accept'?'accepted':'rejected'));
+        errors(url,'patch',[400,401,403,404,409]);
+    }
+    const cover=op('/api/records/{id}/cover','post');
+    cover.description='Owner only; multipart field cover; JPEG, PNG or WebP up to 5 MiB. Signature and MIME checks, not full image decoding.';
+    errors('/api/records/{id}/cover','post',[400,401,403,404,409,413,415]);
+    return spec;
+})(module.exports);

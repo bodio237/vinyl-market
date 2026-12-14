@@ -9,6 +9,11 @@ const media = require('./controllers/record.media.controller');
 const { notFound, errorHandler } = require('./middlewares/errors');
 
 const app = express();
+const { securityHeaders, createAuthLimiter } = require('./middlewares/security');
+
+app.disable('x-powered-by');
+app.use(securityHeaders());
+app.post(['/api/auth/register', '/api/auth/login'], createAuthLimiter());
 
 app.use(express.json());
 
