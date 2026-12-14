@@ -22,8 +22,11 @@ app.use('/api/auth', authRoutes);
 
 app.use('/api/notifications', notificationRoutes);
 
+app.use('/api/wishlist', require('./routes/wishlist.routes'));
+app.use('/api/admin', require('./routes/admin.routes'));
 app.use(notFound);
 app.use(errorHandler);
 
 module.exports = app;
+
 
