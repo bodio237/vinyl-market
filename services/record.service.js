@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const Record = require('../models/Record');
+const Wishlist = require('../models/wishlist.model');
 const { HttpError } = require('../middlewares/errors');
 const { removeCoverFile } = require('../utils/coverFiles');
 const buildFilters = require('./record.filters');
@@ -187,6 +188,12 @@ async function remove(id, sellerId) {
     }
 
     await removeCoverFile(removed.coverImage);
+    // The record is already deleted. Cleanup must not report a false deletion failure.
+    try {
+        await Wishlist.deleteMany({ recordId: removed._id });
+    } catch (error) {
+        console.error('Wishlist cleanup failed:', error.message);
+    }
 }
 
 module.exports = { list, getOne, create, update, remove };

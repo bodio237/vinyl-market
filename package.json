@@ -4,10 +4,10 @@
   "description": "Vinyl marketplace REST API built with Node.js, Express and MongoDB",
   "main": "app.js",
   "scripts": {
-    "test": "node --test",
     "dev": "node --watch --env-file=.env server.js",
+    "seed": "node --env-file=.env scripts/seed.js",
     "start": "node --env-file=.env server.js",
-    "seed": "node --env-file=.env scripts/seed.js"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -29,6 +29,10 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.4",
     "multer": "^2.5.0",
+    "socket.io": "^4.8.4",
     "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
   }
 }

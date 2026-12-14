@@ -117,4 +117,5 @@ async function login(data = {}) {
     };
 }
 
-module.exports = { register, login, AuthError };
+module.exports = { register, login, AuthError, generateToken, publicUser };
+

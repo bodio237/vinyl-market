@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const swaggerUi = require('swagger-ui-express');
 const openapi = require('./docs/openapi');
 
@@ -32,6 +32,14 @@ app.get('/uploads/:filename', media.getCover);
 app.use('/api/auth', authRoutes);
 app.use('/api', offerRoutes);
 app.use('/api/records', recordRoutes);
+
+// Routers contributed by Danielle. Keep before the final 404 handler.
+const notificationRoutes = require('./routes/notification.routes');
+app.use('/api/notifications', notificationRoutes);
+
+app.use('/api/wishlist', require('./routes/wishlist.routes'));
+
+app.use('/api/admin', require('./routes/admin.routes'));
 
 app.use(notFound);
 app.use(errorHandler);
