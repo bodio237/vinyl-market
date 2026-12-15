@@ -328,6 +328,37 @@ module.exports.paths['/api/auth/login'].post.responses[401] = {
         op.responses[code]=reply('Authenticated session',ref('FinalSession'));
     }
     paths['/api/auth/me'].patch=operation('Authentication','Update own profile','200','Updated public user',{body:ref('FinalProfileInput'),response:ref('FinalPublicUser'),errors:[400,401,404,409,500]});
+    spec.components.schemas.FinalPasswordInput = {
+        type: 'object',
+        required: ['currentPassword', 'newPassword'],
+        additionalProperties: false,
+        properties: {
+            currentPassword: {
+                type: 'string',
+                format: 'password'
+            },
+            newPassword: {
+                type: 'string',
+                format: 'password',
+                minLength: 8,
+                description: 'Maximum 72 UTF-8 bytes'
+            }
+        }
+    };
+
+    paths['/api/auth/password'] = {
+        patch: operation(
+            'Authentication',
+            'Change own password',
+            '204',
+            'Password changed; previous sessions revoked',
+            {
+                body: ref('FinalPasswordInput'),
+                errors: [400,401,403,404,409,413,429,500]
+            }
+        )
+    };
+
     paths['/api/auth/refresh']={post:operation('Authentication','Rotate refresh token','200','New authenticated session',{public:true,body:ref('FinalRefreshInput'),response:ref('FinalSession'),errors:[401,429,500]})};
     paths['/api/auth/logout']={post:operation('Authentication','Revoke refresh token','204','Refresh token revoked',{public:true,body:ref('FinalRefreshInput'),errors:[401,500]})};
     paths['/api/notifications']={get:operation('Notifications','List own notifications','200','Own notifications')};

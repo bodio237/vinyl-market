@@ -26,13 +26,14 @@ function validateToken(token) {
     }
 }
 
-async function createRefreshToken(userId) {
+async function createRefreshToken(userId, sessionVersion = 0) {
     const token = crypto.randomBytes(32).toString('hex');
 
     await RefreshToken.init();
 
     await RefreshToken.create({
         userId,
+        sessionVersion,
         tokenHash: hashToken(token),
         expiresAt: new Date(Date.now() + REFRESH_DURATION)
     });
@@ -64,10 +65,15 @@ async function refresh(token) {
         throw new AuthError(401, 'User not found');
     }
 
+    if ((stored.sessionVersion ?? 0) !==
+        (user.sessionVersion ?? 0)) {
+        throw new AuthError(401, 'Session revoked');
+    }
+
     return {
         user: publicUser(user),
         token: generateToken(user),
-        refreshToken: await createRefreshToken(user._id)
+        refreshToken: await createRefreshToken(user._id, user.sessionVersion ?? 0)
     };
 }
 

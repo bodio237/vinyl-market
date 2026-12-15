@@ -31,10 +31,15 @@ async function authenticate(req, res, next) {
 
     try {
         const user = await User.findById(decoded.sub)
-            .select('_id username email role');
+            .select('_id username email role sessionVersion');
 
         if (!user) {
             return next(new AuthError(401, 'User not found'));
+        }
+
+        if ((decoded.sessionVersion ?? 0) !==
+            (user.sessionVersion ?? 0)) {
+            return next(new AuthError(401, 'Session revoked'));
         }
 
         req.user = user;

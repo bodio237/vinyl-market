@@ -119,3 +119,29 @@ pas une livraison persistante en cas d'arret du serveur.
 Les réponses register et login incluent user, token (JWT) et refreshToken. PATCH /api/auth/me accepte uniquement username et email. POST /api/auth/refresh reçoit refreshToken et renvoie une nouvelle session ; le token précédent est révoqué. POST /api/auth/logout reçoit refreshToken et renvoie 204 ; le JWT déjà émis reste utilisable jusqu’à expiration. Le refresh dispose d’un limiteur de 20 tentatives par IP sur 15 minutes.
 
 Routes privées supplémentaires : GET /api/notifications, PATCH /api/notifications/read-all et /api/notifications/:id/read ; GET /api/wishlist, POST et DELETE /api/wishlist/:recordId. Routes administrateur : GET /api/admin/records, PATCH /api/admin/records/:id/hide et /unhide. La suppression physique d’une annonce nettoie aussi les favoris associés ; la modération utilise isHidden. Voir Swagger pour les méthodes, paramètres et statuts.
+
+## Modification du mot de passe
+
+PATCH /api/auth/password
+
+Authentification Bearer obligatoire.
+
+Corps JSON :
+- currentPassword : mot de passe actuel.
+- newPassword : nouveau mot de passe, minimum
+  8 caracteres et maximum 72 octets UTF-8.
+
+Le nouveau mot de passe doit etre different de l'ancien.
+
+Reponse 204 sans contenu en cas de succes.
+
+Le mot de passe est hache avec bcrypt.
+La version des sessions est incrementee dans MongoDB.
+Les anciens JWT et refresh tokens deviennent invalides.
+Les connexions WebSocket existantes sont deconnectees
+dans le processus serveur actuel.
+
+Le frontend doit supprimer les anciens tokens et
+rediriger l'utilisateur vers la page de connexion.
+
+Les requetes deja en cours ne sont pas annulees.
