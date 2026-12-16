@@ -14,6 +14,10 @@ const userSchema = new mongoose.Schema({
         lowercase: true,
         trim: true
     },
+    sessionVersion: {
+        type: Number,
+        default: 0
+    },
     passwordHash: {
         type: String,
         required: true,
@@ -29,6 +33,7 @@ const userSchema = new mongoose.Schema({
     toJSON: {
         transform: (doc, ret) => {
             delete ret.passwordHash;
+            delete ret.sessionVersion;
             return ret;
         }
     }

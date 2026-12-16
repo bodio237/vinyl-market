@@ -45,3 +45,17 @@ Swagger : http://localhost:3001/api-docs/.
 CI et Bruno Docker validés sur les scénarios ci-dessus. La totalité des 36 requêtes Bruno n’a pas été rejouée sous Docker. Aucun secret ni mot de passe administrateur n'est inclus dans ce rapport.
 
 CI GitHub Actions : workflow réussi sur le commit `b962614`.
+
+## Validation du changement de mot de passe
+
+Commande :
+
+    node --test tests/passwordChange.test.js
+
+Resultat observe : 13 verifications reussies
+dans un test automatise d'integration.
+
+Les scenarios couvrent l'authentification,
+la validation du mot de passe, le hachage bcrypt,
+la persistance MongoDB, la revocation des tokens,
+la deconnexion WebSocket et la reconnexion.
