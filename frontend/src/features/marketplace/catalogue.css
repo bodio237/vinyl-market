@@ -47,3 +47,27 @@
 @media (max-width: 700px) { .vm-catalogue-layout,.vm-detail-grid { grid-template-columns: minmax(0,1fr); } .vm-filters { grid-template-columns: repeat(2,minmax(0,1fr)); } .vm-filters h2,.vm-price-inputs,.vm-error { grid-column: 1/-1; } .vm-detail-info { padding: 0; } }
 @media (max-width: 420px) { .vm-record-grid,.vm-filters { grid-template-columns: minmax(0,1fr); } }
 @media (prefers-reduced-motion: reduce) { .vm-record-card { transition: none; } }
+
+/* Phase 13.11: responsive marketplace */
+.vm-record-card { display: flex; flex-direction: column; }
+.vm-record-body { display: flex; flex: 1; flex-direction: column; }
+.vm-record-bottom { margin-top: auto; flex-wrap: wrap; }
+.vm-record-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.vm-filters, .vm-results-heading, .vm-detail-grid > * { min-width: 0; }
+.vm-price-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vm-cover-fallback { text-align: center; padding: 8px; }
+.vm-cover-fallback span { overflow-wrap: anywhere; }
+.vm-detail-info, .vm-notice { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .vm-heading { margin-bottom: 20px; }
+  .vm-detail-grid { gap: 20px; }
+  .vm-filters { padding: 16px; }
+  .vm-filters input, .vm-filters select { font-size: 1rem; min-height: 44px; }
+  .vm-filters .button, .vm-pagination .button { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .vm-results-heading .button { width: 100%; }
+  .vm-record-grid { gap: 14px; }
+  .vm-detail-price { font-size: 1.65rem; }
+}
+@media (hover: none) { .vm-record-card:hover { transform: none; box-shadow: none; } }

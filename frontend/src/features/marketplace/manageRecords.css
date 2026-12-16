@@ -21,3 +21,23 @@
 .vm-seller-item h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
 .vm-seller-item p { color: var(--muted); margin: 4px 0; }
 @media (max-width: 760px) { .vm-seller-grid, .vm-seller-fields { grid-template-columns: 1fr; } .vm-seller-item { grid-template-columns: 90px minmax(0,1fr); } .vm-seller-item .vm-seller-actions { grid-column: 1 / -1; } .vm-seller-panel { padding: 16px; } }
+
+/* Phase 13.11: responsive marketplace */
+.vm-seller-panel { margin-inline: 0; min-inline-size: 0; }
+.vm-seller-panel input, .vm-seller-panel select, .vm-seller-panel textarea { min-width: 0; }
+.vm-seller-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.vm-upload-label { min-width: 0; overflow-wrap: anywhere; }
+.vm-upload-label input { width: 100%; }
+.vm-seller-actions .button { white-space: normal; }
+.vm-seller-item > * { min-width: 0; }
+.vm-seller-notice { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .vm-seller-fields { grid-template-columns: minmax(0,1fr); }
+  .vm-seller-panel input:not([type=file]), .vm-seller-panel select, .vm-seller-panel textarea { font-size: 1rem; min-height: 44px; }
+  .vm-seller-actions .button { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .vm-seller-actions .button { flex: 1 1 100%; }
+  .vm-seller-item { grid-template-columns: minmax(0,1fr); }
+  .vm-seller-item .vm-cover { max-width: 180px; }
+}

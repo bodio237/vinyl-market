@@ -14,3 +14,17 @@
 .vm-offer-status.status-rejected { color: #8d3525; background: #f3e2dd; }
 .vm-offers button:disabled,.vm-offer-panel button:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 600px) { .vm-offer-card { grid-template-columns: minmax(0,1fr); } .vm-offer-form { align-items: stretch; flex-direction: column; } }
+
+/* Phase 13.11: responsive marketplace */
+.vm-offer-card > * { min-width: 0; }
+.vm-offer-form input { min-width: 0; }
+@media (max-width: 600px) {
+  .vm-offers { padding-block: 12px 32px; }
+  .vm-offer-panel { padding: 16px; }
+  .vm-offer-form label { min-width: 0; width: 100%; }
+  .vm-offer-form input { font-size: 1rem; min-height: 44px; }
+  .vm-offer-form .button, .vm-offer-tabs .button, .vm-offer-actions .button { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .vm-offer-tabs .button, .vm-offer-actions .button { flex: 1 1 100%; }
+}
