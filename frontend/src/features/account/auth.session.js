@@ -167,3 +167,11 @@ export async function authenticatedRequest(url, options = {}) {
     return apiRequest(url, { ...options, token: renewed })
   }
 }
+
+export function updateUser(user) {
+  const current = state.session
+
+  if (current && current.user._id === user._id) {
+    publish({ ...current, user })
+  }
+}

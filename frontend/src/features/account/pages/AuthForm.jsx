@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, Navigate } from 'react-router-dom'
 import { Disc3, Eye, EyeOff, CheckCircle } from 'lucide-react'
 import { useAuth } from '../AuthContext'
 import '../account.css'
@@ -20,6 +20,7 @@ function errorMessage(error) {
 }
 
 export default function AuthForm({ mode = 'login' }) {
+  const location = useLocation()
   const registering = mode === 'register'
   const { login, register, user, loading } = useAuth()
 
@@ -92,6 +93,12 @@ export default function AuthForm({ mode = 'login' }) {
     return <p role="status">Vérification de votre session...</p>
   }
 
+  if (user && typeof location.state?.from === 'string' &&
+      /^\/(?![/\\])/.test(location.state.from) &&
+      !/^\/(connexion|inscription)(\/|$|\?)/.test(location.state.from)) {
+    return <Navigate to={location.state.from} replace />
+  }
+
   if (user) {
     return (
       <section className="account-shell">
@@ -131,6 +138,11 @@ export default function AuthForm({ mode = 'login' }) {
         </p>
 
         <form className="account-form" onSubmit={submit}>
+          {location.state?.passwordChanged && (
+            <div className="account-notice" role="status">
+              Mot de passe modifié. Connectez-vous avec votre nouveau mot de passe.
+            </div>
+          )}
           {error && (
             <div className="account-error" role="alert">{error}</div>
           )}

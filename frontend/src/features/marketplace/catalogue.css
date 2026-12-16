@@ -71,3 +71,43 @@
   .vm-detail-price { font-size: 1.65rem; }
 }
 @media (hover: none) { .vm-record-card:hover { transform: none; box-shadow: none; } }
+
+
+/* Shared marketplace favorites */
+.vm-record-grid > article.vm-record-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.vm-record-link {
+    display: block;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.vm-record-favorite {
+    padding: 0.25rem 1rem 1rem;
+}
+
+.vm-record-favorite > span {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.vm-record-favorite .button {
+    width: 100%;
+    justify-content: center;
+}
+
+.vm-detail-favorite {
+    margin-bottom: 1rem;
+}
+
+.vm-detail-favorite > span {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+}
