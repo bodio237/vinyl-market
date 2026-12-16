@@ -1,7 +1,7 @@
 # Raccordement à la session commune
 
-Les pages vendeur utilisent `useOutletContext()` et lisent `context.marketplaceAuth.token`. Proposition d'adaptateur à valider avec Danielle : dans le Layout commun, utiliser `<Outlet context={{ marketplaceAuth: { token: accessToken } }} />` en conservant les autres valeurs éventuelles du contexte. `accessToken` désigne le JWT réel issu du système de session de Danielle, pas une constante. Si elle a déjà défini un hook partagé, remplacer seulement l'adaptateur `useMarketplaceToken` par ce hook. Ne jamais créer une seconde session.
+Les pages vendeur utilisent `useMarketplaceAuth`, un adaptateur de `useAuth()` (Partie B, commit 8d268d6). Toutes les requêtes privées utilisent `request()` du contexte commun. Aucun stockage de jeton indépendant. Le renouvellement des jetons est géré par Danielle. Les écritures ne sont pas rejouées automatiquement après un 401. Le changement de compte réinitialise les composants privés ; les opérations en plusieurs étapes vérifient l'identité de session avant chaque requête.
 
-Sans jeton, les pages privées n’envoient aucune requête protégée et le formulaire de publication reste non soumettable. Le backend contrôle les droits. Les réponses 401/403/409 sont affichées ; pas de réexécution automatique des écritures. L'intégration du renouvellement et des protections de navigation sera validée avec la partie B.
+Routes : /annonces/nouvelle, /annonces/:id/modifier, /mes-annonces. API : GET /api/records/mine, POST /api/records, PATCH et DELETE /api/records/:id, POST /api/records/:id/cover (multipart cover). Une annonce enregistrée n'est pas recréée si l'upload échoue. Le backend reste responsable des droits.
 
-Routes : /annonces/nouvelle, /annonces/:id/modifier, /mes-annonces. API : GET /api/records/mine, POST /api/records, PATCH et DELETE /api/records/:id, POST /api/records/:id/cover (multipart cover). Une annonce enregistrée n'est pas recréée si l'upload échoue.
+À valider en navigateur : connexion, restauration de session, création avec pochette, modification, suppression autorisée, refus des opérations interdites, déconnexion et changement de compte.

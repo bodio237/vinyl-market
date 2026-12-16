@@ -1,36 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useOutletContext, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Disc3, ImagePlus, Pencil, Plus, Trash2 } from 'lucide-react'
-import { apiRequest } from '../../lib/api'
+import { useMarketplaceAuth } from './useMarketplaceAuth'
 import { conditions, currentYear, priceLabel } from './recordLabels'
 import { Cover } from './Catalogue'
 import './catalogue.css'
 import './manageRecords.css'
 
-// Adapter pending coordination with Part B. No independent session or token storage.
-function useMarketplaceToken() {
-  const context = useOutletContext()
-  return context?.marketplaceAuth?.token || null
-}
 
 function AuthNotice() {
-  return <div className="vm-seller-notice"><p>Connectez-vous pour gérer vos annonces. La session sera partagée avec l’espace compte.</p><Link className="button secondary" to="/connexion">Se connecter</Link></div>
+  return <div className="vm-seller-notice"><p>Connectez-vous pour gérer vos annonces.</p><Link className="button secondary" to="/connexion">Se connecter</Link></div>
 }
 
 function useMine(token) {
+  const { request } = useMarketplaceAuth()
   const [result, setResult] = useState(null)
   const [version, setVersion] = useState(0)
   useEffect(() => {
     if (!token) return
     const controller = new AbortController()
-    apiRequest('/api/records/mine', { token, signal: controller.signal }).then(({ data }) => {
+    request('/api/records/mine', { signal: controller.signal }).then(({ data }) => {
       if (!Array.isArray(data)) throw new Error('Réponse inattendue de mes annonces.')
       if (!controller.signal.aborted) setResult({ token, version, records: data })
     }).catch(error => {
       if (!controller.signal.aborted) setResult({ token, version, error: error.message })
     })
     return () => controller.abort()
-  }, [token, version])
+  }, [token, version, request])
   return { current: token && result?.token === token && result?.version === version ? result : null, reload: () => setVersion(n => n + 1) }
 }
 
@@ -47,6 +43,7 @@ function CoverPreview({ file, record }) {
 }
 
 function RecordForm({ token, record }) {
+  const { request } = useMarketplaceAuth()
   const editing = Boolean(record)
   const [file, setFile] = useState(null)
   const [fileError, setFileError] = useState('')
@@ -73,13 +70,13 @@ function RecordForm({ token, record }) {
     if (!body.title || !body.artist || !body.genre || !Number.isFinite(body.price) || body.price < 0.01 || body.price > 10000) { setError('Vérifiez les champs obligatoires et le prix.'); return }
     lock.current = true; setBusy(true); setError('')
     try {
-      const { data } = await apiRequest(editing ? '/api/records/' + encodeURIComponent(record._id) : '/api/records', { method: editing ? 'PATCH' : 'POST', token, body })
+      const { data } = await request(editing ? '/api/records/' + encodeURIComponent(record._id) : '/api/records', { method: editing ? 'PATCH' : 'POST', body })
       const id = data?._id || record?._id
       // The record may already be persisted even if the response or cover upload fails.
       setSaved({ id, coverFailed: false })
       if (file && id) {
         const cover = new FormData(); cover.append('cover', file)
-        try { await apiRequest('/api/records/' + encodeURIComponent(id) + '/cover', { method: 'POST', token, body: cover }) }
+        try { await request('/api/records/' + encodeURIComponent(id) + '/cover', { method: 'POST', body: cover }) }
         catch (uploadError) { setSaved({ id, coverFailed: true }); setError('Annonce enregistrée, mais la pochette n’a pas été ajoutée : ' + uploadError.message) }
       } else if (file) { setSaved({ id, coverFailed: true }); setError('Annonce enregistrée. Retrouvez-la dans Mes annonces pour ajouter la pochette.') }
     } catch (requestError) { setError(requestError.message + ' Vérifiez Mes annonces avant de réessayer si la connexion a été interrompue.') }
@@ -106,12 +103,19 @@ function RecordForm({ token, record }) {
 }
 
 export function NewRecord() {
-  const token = useMarketplaceToken()
-  return <section className="vm-seller"><header className="vm-heading"><span className="eyebrow">Donnez une seconde vie à vos disques</span><h1>Vendre un vinyle</h1><p>Présentez votre disque aux collectionneurs.</p></header><RecordForm token={token} /></section>
+  const { token, accountId, loading } = useMarketplaceAuth()
+  if (loading) return <p role="status">Vérification de votre session…</p>
+  return <section className="vm-seller"><header className="vm-heading"><span className="eyebrow">Donnez une seconde vie à vos disques</span><h1>Vendre un vinyle</h1><p>Présentez votre disque aux collectionneurs.</p></header><RecordForm key={accountId || 'guest'} token={token} /></section>
 }
 
 export function EditRecord() {
-  const token = useMarketplaceToken()
+  const { accountId, loading } = useMarketplaceAuth()
+  if (loading) return <p role="status">Vérification de votre session…</p>
+  return <EditRecordContent key={accountId || 'guest'} />
+}
+
+function EditRecordContent() {
+  const { token } = useMarketplaceAuth()
   const { id } = useParams()
   const { current, reload } = useMine(token)
   const record = current?.records?.find(item => item._id === id)
@@ -119,7 +123,13 @@ export function EditRecord() {
 }
 
 export function MyRecords() {
-  const token = useMarketplaceToken()
+  const { accountId, loading } = useMarketplaceAuth()
+  if (loading) return <p role="status">Vérification de votre session…</p>
+  return <MyRecordsContent key={accountId || 'guest'} />
+}
+
+function MyRecordsContent() {
+  const { token, request } = useMarketplaceAuth()
   const { current, reload } = useMine(token)
   const [confirmId, setConfirmId] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -128,7 +138,7 @@ export function MyRecords() {
   async function remove(id) {
     if (!token || lock.current) return
     lock.current = true; setBusy(true); setMessage(null)
-    try { await apiRequest('/api/records/' + encodeURIComponent(id), { method: 'DELETE', token }); setMessage({ text: 'Annonce supprimée.' }); reload() }
+    try { await request('/api/records/' + encodeURIComponent(id), { method: 'DELETE' }); setMessage({ text: 'Annonce supprimée.' }); reload() }
     catch (error) { setMessage({ error: true, text: error.message }); if (error.status === 404) reload() }
     finally { setConfirmId(null); setBusy(false); lock.current = false }
   }

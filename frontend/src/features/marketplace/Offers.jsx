@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
-import { apiRequest } from '../../lib/api'
+import { Link } from 'react-router-dom'
+import { useMarketplaceAuth } from './useMarketplaceAuth'
 import { priceLabel } from './recordLabels'
 import './offers.css'
 
 const labels = { pending: 'En attente', accepted: 'Acceptée', rejected: 'Refusée' }
-function useSession() {
-  const context = useOutletContext()
-  return context?.marketplaceAuth || null
-}
 function LoginNotice() {
   return <div className="vm-offer-panel"><p>Connectez-vous pour accéder aux offres d’achat.</p><Link className="button secondary" to="/connexion">Se connecter</Link></div>
 }
 export function OfferBox({ record }) {
-  const session = useSession()
+  const { accountId, loading } = useMarketplaceAuth()
+  if (record.status === 'sold') return <p className="vm-notice">Ce disque a déjà été vendu.</p>
+  if (loading) return <p role="status">Vérification de votre session…</p>
+  return <OfferBoxContent key={accountId || 'guest'} record={record} />
+}
+function OfferBoxContent({ record }) {
+  const session = useMarketplaceAuth()
+  const { request } = session
   const token = session?.token
   const userId = session?.user?._id || session?.user?.id
   const sellerId = record.seller?._id || record.seller?.id || record.seller
@@ -27,7 +30,7 @@ export function OfferBox({ record }) {
     if (!Number.isFinite(amount) || amount < 0.01 || amount > 10000) { setNotice({ error: 'Montant invalide.' }); return }
     lock.current = true; setBusy(true); setNotice(null)
     try {
-      await apiRequest('/api/records/' + encodeURIComponent(record._id) + '/offers', { method: 'POST', token, body: { amount } })
+      await request('/api/records/' + encodeURIComponent(record._id) + '/offers', { method: 'POST', body: { amount } })
       setNotice({ success: 'Votre offre a été envoyée au vendeur.' })
     } catch (error) { setNotice({ error: error.message + ' Consultez Mes offres avant de réessayer.' }) }
     finally { lock.current = false; setBusy(false) }
@@ -39,6 +42,7 @@ export function OfferBox({ record }) {
 }
 
 function OffersList({ token }) {
+  const { request } = useMarketplaceAuth()
   const [tab, setTab] = useState('sent')
   const [version, setVersion] = useState(0)
   const [result, setResult] = useState(null)
@@ -48,12 +52,12 @@ function OffersList({ token }) {
   const lock = useRef(false)
   useEffect(() => {
     const controller = new AbortController()
-    apiRequest('/api/offers/' + tab, { token, signal: controller.signal }).then(({ data }) => {
+    request('/api/offers/' + tab, { signal: controller.signal }).then(({ data }) => {
       if (!Array.isArray(data)) throw new Error('Réponse inattendue des offres.')
       if (!controller.signal.aborted) setResult({ tab, version, token, data })
     }).catch(error => { if (!controller.signal.aborted) setResult({ tab, version, token, error: error.message }) })
     return () => controller.abort()
-  }, [tab, version, token])
+  }, [tab, version, token, request])
   const current = result?.tab === tab && result?.version === version && result?.token === token ? result : null
   function changeTab(next) { setTab(next); setConfirmation(null); setMessage(null) }
   async function decide() {
@@ -61,7 +65,7 @@ function OffersList({ token }) {
     const { offer, action } = confirmation
     lock.current = true; setBusy(offer.offerId); setMessage(null); setConfirmation(null)
     try {
-      await apiRequest('/api/offers/' + encodeURIComponent(offer.offerId) + '/' + action, { method: 'PATCH', token })
+      await request('/api/offers/' + encodeURIComponent(offer.offerId) + '/' + action, { method: 'PATCH' })
       setMessage({ success: action === 'accept' ? 'Offre acceptée. Le vinyle est vendu.' : 'Offre refusée.' })
     } catch (error) { setMessage({ error: error.message + ' La liste sera actualisée.' }) }
     finally { lock.current = false; setBusy(null); setVersion(n => n + 1) }
@@ -72,7 +76,7 @@ function OffersList({ token }) {
   </>
 }
 export default function Offers() {
-  const session = useSession()
+  const session = useMarketplaceAuth()
   const token = session?.token
-  return <section className="vm-offers"><header className="vm-heading"><span className="eyebrow">Achetez et vendez</span><h1>Mes offres</h1><p>Suivez vos propositions d’achat et vos ventes.</p></header>{token ? <OffersList key={session?.user?._id || session?.user?.id || 'session'} token={token} /> : <LoginNotice />}</section>
+  return <section className="vm-offers"><header className="vm-heading"><span className="eyebrow">Achetez et vendez</span><h1>Mes offres</h1><p>Suivez vos propositions d’achat et vos ventes.</p></header>{session.loading ? <p role="status">Vérification de votre session…</p> : token ? <OffersList key={session?.user?._id || session?.user?.id || 'session'} token={token} /> : <LoginNotice />}</section>
 }
