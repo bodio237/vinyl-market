@@ -19,6 +19,7 @@ async function start() {
         console.log('Record indexes ready');
 
         const io = initSockets(server);
+        app.set('io', io);
         registerNotificationListeners(io);
         console.log('Notification listeners initialized');
 

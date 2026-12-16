@@ -34,10 +34,15 @@ function initSockets(server) {
             }
 
             const user = await User.findById(decoded.sub)
-                .select('_id username role');
+                .select('_id username role sessionVersion');
 
             if (!user) {
                 return next(new Error('User not found'));
+            }
+
+            if ((decoded.sessionVersion ?? 0) !==
+                (user.sessionVersion ?? 0)) {
+                return next(new Error('Session revoked'));
             }
 
             socket.data.userId = user._id.toString();
@@ -84,4 +89,14 @@ function emitToUser(io, userId, event, payload) {
     io.to(userRoom(userId)).emit(event, payload);
 }
 
-module.exports = { initSockets, emitToUser };
+function disconnectUserSessions(io, userId) {
+    if (io) {
+        io.in(userRoom(userId)).disconnectSockets(true);
+    }
+}
+
+module.exports = {
+    initSockets,
+    emitToUser,
+    disconnectUserSessions
+};

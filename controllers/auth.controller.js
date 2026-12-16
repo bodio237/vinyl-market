@@ -6,7 +6,11 @@ async function register(req, res) {
     const result = await authService.register(req.body || {});
 
     result.refreshToken =
-        await tokenService.createRefreshToken(result.user._id);
+        await tokenService.createRefreshToken(
+            result.user._id, result.sessionVersion
+        );
+
+    delete result.sessionVersion;
 
     res.status(201).json(result);
 }
@@ -15,7 +19,11 @@ async function login(req, res) {
     const result = await authService.login(req.body || {});
 
     result.refreshToken =
-        await tokenService.createRefreshToken(result.user._id);
+        await tokenService.createRefreshToken(
+            result.user._id, result.sessionVersion
+        );
+
+    delete result.sessionVersion;
 
     res.status(200).json(result);
 }

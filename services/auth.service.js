@@ -11,7 +11,10 @@ class AuthError extends Error {
 
 function generateToken(user) {
     return jwt.sign(
-        { role: user.role },
+        {
+            role: user.role,
+            sessionVersion: user.sessionVersion ?? 0
+        },
         process.env.JWT_SECRET,
         {
             subject: user._id.toString(),
@@ -86,7 +89,8 @@ async function register(data = {}) {
 
     return {
         user: publicUser(user),
-        token: generateToken(user)
+        token: generateToken(user),
+        sessionVersion: user.sessionVersion ?? 0
     };
 }
 
@@ -113,7 +117,8 @@ async function login(data = {}) {
 
     return {
         user: publicUser(user),
-        token: generateToken(user)
+        token: generateToken(user),
+        sessionVersion: user.sessionVersion ?? 0
     };
 }
 

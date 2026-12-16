@@ -111,3 +111,14 @@ La collection Bruno contient les scénarios initiaux et un dossier d'intégratio
 
 Nous avons choisi les JWT transmis dans l'en-tête Authorization plutôt que les sessions côté serveur. Le middleware authenticate identifie l'utilisateur et les services contrôlent les droits et les champs autorisés. Les refresh tokens sont hachés, renouvelés et révocables.
 <!-- final-validation-s3:end -->
+
+### Modification du mot de passe
+
+Un utilisateur authentifie peut modifier son mot
+de passe via PATCH /api/auth/password en fournissant
+currentPassword et newPassword.
+
+Apres succes (HTTP 204), il doit se reconnecter.
+Les anciens tokens ne sont plus valides.
+
+La fonctionnalite est documentee dans Swagger.
