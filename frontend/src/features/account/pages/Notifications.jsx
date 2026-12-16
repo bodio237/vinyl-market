@@ -13,6 +13,13 @@ const titles = {
   OFFER_REJECTED: 'Offre refusée'
 }
 
+
+const messageTranslations = new Map([
+  ['You received a new offer', 'Vous avez reçu une nouvelle offre.'],
+  ['Your offer has been accepted', 'Votre offre a été acceptée.'],
+  ['Your offer has been rejected', 'Votre offre a été refusée.']
+])
+
 export default function Notifications() {
   const {
     notifications,
@@ -97,7 +104,7 @@ export default function Notifications() {
                     notification.title ??
                     'Notification'}
                 </h2>
-                <p>{notification.message ?? notification.description ?? ''}</p>
+                <p>{messageTranslations.get(notification.message ?? notification.description) ?? notification.message ?? notification.description ?? ''}</p>
                 <small>{formatDate(notification.createdAt)}</small>
               </div>
 
