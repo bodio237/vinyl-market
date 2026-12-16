@@ -1,6 +1,6 @@
 ﻿import {
   Disc3, Heart, UserRound, Plus,
-  Bell, LogOut, ShieldCheck
+  Bell, LogOut, ShieldCheck, MessageCircle
 } from 'lucide-react'
 
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
@@ -49,6 +49,10 @@ export default function Layout() {
                   {unreadCount > 0 && (
                     <span className="notification-count">{unreadCount}</span>
                   )}
+                </NavLink>
+
+                <NavLink to="/messagerie">
+                  <MessageCircle size={17} /> Messagerie
                 </NavLink>
 
                 <NavLink to="/profil">
