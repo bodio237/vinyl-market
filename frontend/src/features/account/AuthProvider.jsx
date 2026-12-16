@@ -9,7 +9,8 @@ import {
   restoreSession,
   authenticatedRequest,
   expiresAt,
-  logout
+  logout,
+  updateUser
 } from './auth.session'
 
 export function AuthProvider({ children }) {
@@ -46,6 +47,7 @@ export function AuthProvider({ children }) {
     register: credentials => authenticate('register', credentials),
     logout,
     refresh: refreshSession,
+    updateUser,
     request: authenticatedRequest
   }
 
