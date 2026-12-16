@@ -6,10 +6,12 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/account/AuthContext'
 import { useState } from 'react'
+import { useAccountData } from '../features/account/account.data'
 import '../features/account/account.css'
 
 export default function Layout() {
   const { user, loading, isAdmin, logout } = useAuth()
+  const { unreadCount } = useAccountData()
   const navigate = useNavigate()
   const [notice, setNotice] = useState('')
 
@@ -44,6 +46,9 @@ export default function Layout() {
               <>
                 <NavLink to="/notifications">
                   <Bell size={17} /> Notifications
+                  {unreadCount > 0 && (
+                    <span className="notification-count">{unreadCount}</span>
+                  )}
                 </NavLink>
 
                 <NavLink to="/profil">

@@ -1,7 +1,9 @@
-﻿import Placeholder from '../../components/Placeholder'
-import AuthForm from './pages/AuthForm'
+﻿import AuthForm from './pages/AuthForm'
 import Profile from './pages/Profile'
 import ChangePassword from './pages/ChangePassword'
+import Wishlist from './pages/Wishlist'
+import Notifications from './pages/Notifications'
+import AdminDashboard from './pages/AdminDashboard'
 import ProtectedRoute from './ProtectedRoute'
 
 export const accountRoutes = [
@@ -23,14 +25,14 @@ export const accountRoutes = [
   },
   {
     path: '/favoris',
-    element: <ProtectedRoute><Placeholder title="Mes favoris" /></ProtectedRoute>
+    element: <ProtectedRoute><Wishlist /></ProtectedRoute>
   },
   {
     path: '/notifications',
-    element: <ProtectedRoute><Placeholder title="Notifications" /></ProtectedRoute>
+    element: <ProtectedRoute><Notifications /></ProtectedRoute>
   },
   {
     path: '/administration',
-    element: <ProtectedRoute admin><Placeholder title="Administration" /></ProtectedRoute>
+    element: <ProtectedRoute admin><AdminDashboard /></ProtectedRoute>
   }
 ]
