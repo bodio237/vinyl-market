@@ -1,7 +1,15 @@
-import Placeholder from '../../components/Placeholder'
+﻿import Placeholder from '../../components/Placeholder'
+import AuthForm from './pages/AuthForm'
+
 export const accountRoutes = [
-  { path: '/connexion', element: <Placeholder title="Connexion" /> },
-  { path: '/inscription', element: <Placeholder title="Inscription" /> },
+  {
+    path: '/connexion',
+    element: <AuthForm key="login" mode="login" />
+  },
+  {
+    path: '/inscription',
+    element: <AuthForm key="register" mode="register" />
+  },
   { path: '/profil', element: <Placeholder title="Mon profil" /> },
   { path: '/favoris', element: <Placeholder title="Mes favoris" /> },
   { path: '/notifications', element: <Placeholder title="Notifications" /> },
