@@ -1,4 +1,4 @@
-const http = require('node:http');
+﻿const http = require('node:http');
 const app = require('./app');
 const connectDB = require('./config/database');
 const Record = require('./models/Record');
@@ -14,6 +14,8 @@ async function start() {
         require('./middlewares/security').validateJwtSecret();
         await connectDB();
         await Record.init();
+        await require('./models/Chat').init();
+        await require('./models/Message').init();
         await require('./models/user.model').init();
 
         console.log('Record indexes ready');
