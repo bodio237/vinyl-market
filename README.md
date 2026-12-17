@@ -1,148 +1,130 @@
 # VinylMarket
 
-Marketplace de vinyles développée dans le cadre du projet Node.js de l'ISEN Nantes. L'application réunit une API REST Express/MongoDB et une interface React responsive : catalogue, annonces, offres, compte, favoris, notifications, administration et messagerie privée en temps réel. Une vente est conclue par acceptation d'une offre ; aucun paiement en ligne n'est implémenté.
+Projet de Node.js réalisé en binôme à l'ISEN Nantes (M2, 2026).
 
-## Équipe
+VinylMarket est un site de vente de vinyles entre particuliers. Un utilisateur peut parcourir le catalogue, publier ses propres disques, négocier un prix avec le vendeur et suivre ses offres. Nous avons choisi de gérer la vente par acceptation d'une offre, sans intégrer de paiement en ligne.
 
-| Partie | Contribution principale |
-| --- | --- |
-| Pricilia Bodio (A) | Catalogue, recherche, offres et ventes, médias, Docker, tests métier, frontend marketplace, intégration frontend et interface de messagerie |
-| Danielle Keune (B) | Comptes, profil, JWT et refresh tokens, WebSockets, notifications, favoris, administration, frontend compte, backend de messagerie et tests de sécurité |
-| Commun | Architecture, intégration, tests, documentation et CI |
+## Fonctionnalités
 
-## Démarrage rapide avec Docker (application complète)
+- Inscription, connexion, modification du profil et du mot de passe.
+- Publication, modification et suppression d'annonces avec possibilité d'ajouter une pochette.
+- Recherche par titre ou artiste, filtres, tri et pagination.
+- Envoi, acceptation et refus d'offres d'achat.
+- Favoris et notifications en temps réel.
+- Messagerie privée entre l'acheteur et le vendeur d'un vinyle.
+- Modération des annonces par un administrateur.
 
-Depuis la racine, avec Docker Desktop démarré :
+L'interface s'adapte aux écrans mobiles. Les annonces et les offres sont enregistrées dans MongoDB, de même que les conversations et les messages.
 
-~~~powershell
+## Lancer le projet
+
+### Avec Docker
+
+C'est la méthode la plus simple pour utiliser l'application complète. Il faut avoir Git et Docker Desktop installés.
+
+Depuis la racine du dépôt :
+
+```powershell
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-~~~
+```
 
-Configurer le secret JWT dans .env comme indiqué ci-dessous. Puis :
+Dans le fichier `.env`, renseigner un secret JWT privé. Pour en générer un aléatoirement avec Node.js :
 
-~~~powershell
-docker compose -f compose.yaml -f compose.frontend.yaml up -d --build --wait
-docker compose -f compose.yaml -f compose.frontend.yaml exec api node scripts/seed.js --demo
-~~~
-
-Ouvrir http://localhost:8080. API directe : http://localhost:3001 ; Swagger : http://localhost:3001/api-docs/ ; MongoDB : 127.0.0.1:27018. Les volumes existants sont conservés. [Guide Docker complet](docs/docker-frontend.md).
-
-## Démarrage local
-
-Prérequis : Node.js 24, npm, Git et MongoDB 8 (local ou WSL). Docker Desktop est facultatif pour le mode local.
-
-~~~powershell
-npm ci
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-~~~
-
-Ne remplacez pas un fichier .env existant. Dans .env, configurez PORT=3000, MONGO_URL=mongodb://127.0.0.1:27017/vinylmarket et JWT_EXPIRES_IN=1h. Générer une valeur aléatoire pour JWT_SECRET avec la commande ci-dessous, puis la copier dans .env (minimum 32 octets). Ne jamais committer .env.
-
-~~~powershell
+```powershell
 node -e "console.log(require('node:crypto').randomBytes(64).toString('hex'))"
+```
+
+Copier la valeur obtenue dans `JWT_SECRET`, sans publier le fichier `.env`. Démarrer les conteneurs et initialiser les données de démonstration :
+
+```powershell
+docker compose -f compose.yaml -f compose.frontend.yaml up -d --build --wait
+docker compose exec api node scripts/seed.js --demo
+```
+
+| Service | Adresse |
+| --- | --- |
+| Application | http://localhost:8080 |
+| API | http://localhost:3001 |
+| Documentation Swagger | http://localhost:3001/api-docs/ |
+| MongoDB | localhost:27018 |
+
+Le seed conserve les données déjà présentes. Pour les détails de configuration, voir le [guide Docker](docs/docker-frontend.md).
+
+### Sans Docker (développement)
+
+Prérequis : Node.js 24 et MongoDB 8 en cours d'exécution. Configurer `.env` à partir de `.env.example` avec notamment `PORT=3000`, `MONGO_URL=mongodb://127.0.0.1:27017/vinylmarket`, `JWT_EXPIRES_IN=1h` et le secret JWT.
+
+Dans un premier terminal :
+
+```powershell
+npm ci
 npm run seed
 npm run dev
-~~~
+```
 
-API : http://localhost:3000 ; Swagger : http://localhost:3000/api-docs/ ; santé : GET /health.
+Dans un deuxième terminal :
 
-Dans un deuxième terminal, depuis la racine :
-
-~~~powershell
+```powershell
 cd frontend
 npm ci
 npm run dev -- --port 5173 --strictPort
-~~~
+```
 
-Ouvrir http://localhost:5173. Vite transmet les appels API et Socket.IO au backend local.
+L'interface est disponible sur http://localhost:5173 et le serveur sur http://localhost:3000.
 
 ### Comptes de démonstration
 
-| Email | Mot de passe initial | Rôle |
+| Compte | Email | Mot de passe initial |
 | --- | --- | --- |
-| seller@vinylmarket.example | VinylDemo2026! | user |
-| buyer@vinylmarket.example | VinylDemo2026! | user |
+| Vendeur | seller@vinylmarket.example | VinylDemo2026! |
+| Acheteur | buyer@vinylmarket.example | VinylDemo2026! |
 
-Le seed conserve les comptes et données existants, ne réinitialise pas les mots de passe et refuse les collisions d'identifiants. Ces comptes publics ne sont destinés qu'aux démonstrations locales. Pour créer explicitement un administrateur local :
+Pour tester avec deux comptes simultanément, ouvrir une fenêtre classique et une fenêtre de navigation privée.
 
-~~~powershell
-npm run seed:admin
-~~~
+Le compte administrateur se crée séparément avec `npm run seed:admin` en local ou `docker compose exec api node scripts/seed-admin.js --demo` avec Docker. Son mot de passe est généré aléatoirement à la création. Ces comptes sont réservés aux essais locaux ; le seed ne réinitialise pas les mots de passe modifiés.
 
-Le mot de passe aléatoire de admin@vinylmarket.example est affiché une seule fois. Le script ne modifie ni ne promeut un compte existant.
+## Organisation du code
 
-## Docker
+- **Backend :** Node.js, Express, Mongoose et MongoDB. Les routes appellent les contrôleurs et les services, qui appliquent les règles métier.
+- **Frontend :** React, Vite et React Router. Les modules marketplace, compte et messagerie partagent l'authentification et le client API.
+- **Temps réel :** Socket.IO pour les notifications d'offres et les messages privés. Un message est d'abord enregistré en base, puis transmis aux deux participants.
+- **Docker :** Nginx sert le frontend compilé et transmet les requêtes vers l'API.
 
-~~~powershell
-docker compose up -d --build --wait
-docker compose exec api node scripts/seed.js --demo
-docker compose exec api node scripts/seed-admin.js --demo
-~~~
+Nous avons intégré les offres directement dans les documents Record afin qu'une acceptation puisse modifier l'annonce et les offres associées de façon atomique. Les conversations utilisent deux collections séparées, Chat et Message, pour conserver l'historique sans ajouter tous les messages dans un seul document. Le [diagramme de données V6](docs/erd-v6.pdf) reprend l'ensemble des modèles.
 
-API Docker : http://localhost:3001 ; Swagger : http://localhost:3001/api-docs/. MongoDB Docker est exposé localement sur 27018. Les volumes conservent les données ; ne pas utiliser docker compose down -v sauf si leur suppression est volontaire.
+## Tests
 
-## API REST
+Le 17 décembre 2026, nous avons relancé les suites sur la version intégrée :
 
-Les opérations privées utilisent Authorization: Bearer suivi du token d'accès. Les routes admin exigent le rôle admin. Les requêtes et réponses sont détaillées dans Swagger et [le contrat API](docs/api-contract.md).
-
-| Domaine | Méthodes et chemins |
+| Suite | Résultat |
 | --- | --- |
-| Authentification | POST /api/auth/register, /login, /refresh, /logout ; GET et PATCH /api/auth/me ; PATCH /api/auth/password |
-| Catalogue | GET et POST /api/records ; GET /api/records/mine ; GET, PATCH et DELETE /api/records/:id |
-| Offres | POST /api/records/:id/offers ; GET /api/offers/sent et /received ; PATCH /api/offers/:id/accept et /reject |
-| Médias | POST /api/records/:id/cover ; GET /uploads/:filename |
-| Notifications | GET /api/notifications ; PATCH /api/notifications/read-all et /:id/read |
-| Favoris | GET /api/wishlist ; POST et DELETE /api/wishlist/:recordId |
-| Administration | GET /api/admin/records ; PATCH /api/admin/records/:id/hide et /unhide |
-| Messagerie privée | POST et GET /api/chats ; GET /api/chats/:id ; GET et POST /api/chats/:id/messages |
+| Tests Node | 85 réussis |
+| Authentification et sécurité | 13 réussis |
+| Notifications | 8 réussis |
+| Favoris et administration | 14 réussis |
+| Messagerie | 12 réussis |
 
-Recherche : search (titre/artiste), fullText (titre/artiste/description), genre, condition, year, status, minPrice et maxPrice ; filtres cumulables, pagination et tri. search et fullText ne se combinent pas. Les réponses de liste fournissent les en-têtes X-Total-Count, X-Page, X-Limit et X-Total-Pages.
+Soit 132 tests et scénarios cumulés, sans échec. Le lint et le build React passent également. Nous avons testé les échanges entre deux comptes dans le navigateur et vérifié qu'un administrateur extérieur à la conversation ne pouvait pas y accéder.
 
-## Architecture et décisions métier
+Les commandes et le détail des vérifications figurent dans le [rapport de tests](docs/tests.md). Les workflows backend et frontend automatisent les vérifications lors des publications sur GitHub.
 
-Express 5, Mongoose 9, MongoDB, Socket.IO et JWT. Le serveur initialise la base avant d'écouter. Les routes délèguent aux contrôleurs et services ; les modèles définissent la persistance.
+## Documentation
 
-- Les montants sont en euros, normalisés à deux décimales, avec un plafond de 10 000 euros pour les montants métier.
-- Les offres sont des sous-documents de Record ; maximum 50 offres, une seule pending par acheteur et annonce. L'acceptation atomique empêche les doubles ventes. Une annonce vendue reste consultable.
-- La suppression physique est réservée au propriétaire d'une annonce non vendue et sans offre. Les pochettes et favoris liés sont nettoyés ; la modération utilise isHidden, pas deletedAt.
-- Les refresh tokens sont stockés sous forme hachée, expirent après sept jours et sont révoqués lors de la rotation ou de la déconnexion. Les mots de passe sont hachés avec bcrypt.
-- Les notifications persistantes utilisent le bus d'événements V1 et les salles Socket.IO privées. Ce bus est local au processus ; il ne constitue pas une file durable.
-- Les pochettes JPG/PNG/WebP sont limitées à 5 Mio et vérifiées côté serveur. Un réencodage complet n'est pas implémenté.
+- [ERD V6 (PDF)](docs/erd-v6.pdf) · [SVG](docs/erd-v6.svg) · [Draw.io](docs/erd-v6.drawio)
+- [Contrat API](docs/api-contract.md) et documentation Swagger sur `/api-docs/`
+- [Messagerie privée](docs/chat-backend.md)
+- [Architecture frontend](docs/frontend-contract.md) et [recette des interfaces](docs/frontend-validation.md)
+- [Décisions techniques](docs/integration-decisions.md)
 
-- La messagerie utilise Chat et Message : conversation unique par triplet annonce/acheteur/vendeur, accès aux seuls participants, envoi REST puis diffusion privée Socket.IO. Les conversations existantes restent consultables après vente, masquage ou suppression ; le masquage ou la suppression bloque l'envoi. Le changement de mot de passe invalide les anciennes sessions et déconnecte les sockets de l'utilisateur.
+## Répartition du travail
 
-Voir [les décisions d'intégration](docs/integration-decisions.md) et [l'architecture frontend](docs/frontend-contract.md). L'ERD V6 représente les sept collections et le sous-document Offer. Les versions antérieures sont conservées comme historique.
+| Membre | Contribution principale |
+| --- | --- |
+| Pricilia Bodio | Catalogue, annonces, recherche, offres et ventes, médias, Docker, tests métier, frontend marketplace et messagerie, intégration des interfaces |
+| Danielle Keune | Authentification, comptes et profil, sécurité des sessions, notifications, favoris, administration, frontend compte, backend de messagerie et tests de sécurité |
 
-## Tests et validation
+La conception, l'intégration et la validation finale ont été menées en commun.
 
-Depuis la racine, avec MongoDB de développement ou de test disponible :
+## Limites
 
-~~~powershell
-npm test
-npm run test:integration
-npm run test:chat
-cd frontend
-npm ci
-npm run lint
-npm run build
-cd ..
-~~~
-
-Pour MongoDB Docker sur le port 27018, définir TEST_MONGO_URL et CHAT_TEST_MONGO_URL sur mongodb://127.0.0.1:27018 et MONGO_URL/MONGO_URI sur une base de test dédiée avant les tests. Ne jamais utiliser une base de production.
-
-La branche intégrée a passé les 12 tests Node du chat, le lint et le build React ; les trois conteneurs sont healthy et GET /health répond 200 via Nginx. Les échanges acheteur/vendeur et le refus d'accès d'un administrateur non participant ont été observés dans le navigateur. Le [rapport de tests](docs/tests.md) distingue les résultats historiques et les vérifications de la version intégrée ; la CI de livraison doit être contrôlée après publication.
-
-La collection Bruno contient les scénarios initiaux et un dossier d'intégration. Utiliser l'environnement Local (3000) ou Docker (3001). Les parcours qui modifient une annonce nécessitent des données de test ; exécuter les requêtes dans l'ordre indiqué, pas toutes indistinctement.
-
-## Livrables
-
-- API, code source frontend et backend, tests : ce dépôt.
-- Swagger : /api-docs/ et /api-docs.json.
-- [Contrat API](docs/api-contract.md), [décisions d'intégration](docs/integration-decisions.md), [rapport de tests](docs/tests.md).
-- [Architecture frontend](docs/frontend-contract.md), [validation frontend](docs/frontend-validation.md) et [guide Docker](docs/docker-frontend.md).
-- [Backend de messagerie](docs/chat-backend.md) et [contrat chat initial (historique)](docs/chat-api-proposition.md).
-- ERD V6 : [PDF](docs/erd-v6.pdf), [SVG](docs/erd-v6.svg), [Draw.io](docs/erd-v6.drawio), [description du modèle](docs/erd.md).
-
-## Limites et sécurité
-
-Le projet est destiné à une démonstration locale. L'historique du chat n'est pas paginé ; pas de pièces jointes, modification ou suppression de messages, accusés de lecture ni paiement en ligne. Socket.IO et le bus d'événements fonctionnent dans un processus serveur unique. Un événement temps réel manqué est récupérable via l'API REST. Le déploiement public exigerait notamment HTTPS, des secrets distincts, une politique d'exposition des ports et une stratégie de sauvegarde.
+Le projet fonctionne en environnement local. Le chat ne gère pas les pièces jointes, les accusés de lecture ni la pagination de l'historique. Une annonce vendue reste consultable ; après masquage ou suppression, les conversations existantes restent accessibles aux participants en lecture seule. Un déploiement public nécessiterait notamment HTTPS et une configuration adaptée des secrets, des ports et des sauvegardes.

@@ -1,36 +1,46 @@
-# VinylMarket — Rapport de validation
+# Tests et validation
 
-## Résultats disponibles au 17 décembre 2026
+Dernière exécution locale : 17 décembre 2026, sur la branche `integration/chat-final`, après intégration du frontend et du backend de messagerie (cc8e262).
 
-Les résultats ci-dessous distinguent la validation historique du backend, les résultats communiqués par Danielle sur sa branche et les observations sur la branche intégrée `integration/chat-final` (cc8e262). La CI de livraison et le nouveau passage complet des suites doivent être vérifiés après la mise à jour documentaire.
+## Bilan
 
-| Vérification | Résultat et périmètre |
+| Suite | Tests réussis | Échecs |
+| --- | ---: | ---: |
+| `npm test` | 85 | 0 |
+| Authentification et sécurité | 13 | 0 |
+| Notifications | 8 | 0 |
+| Favoris et administration | 14 | 0 |
+| `npm run test:chat` | 12 | 0 |
+| Total cumulé | 132 | 0 |
+
+Les trois scripts d'intégration sont lancés par `npm run test:integration`. Les 9 tests S3 et les 13 vérifications internes du changement de mot de passe sont déjà pris en compte dans la suite Node. Le total de 132 correspond aux compteurs des suites et scripts, pas à une mesure de couverture du code ni à 132 parcours utilisateurs distincts.
+
+## Ce que nous avons testé
+
+- **Marketplace :** création, modification et suppression des annonces, contrôle du propriétaire, recherche, filtres, pagination, upload et suppression des pochettes, acceptation concurrente des offres.
+- **Authentification :** JWT invalide ou expiré, hachage du mot de passe et des refresh tokens, rotation et révocation, accès aux profils, protection du rôle administrateur.
+- **Sessions :** après modification du mot de passe, les anciens jetons sont refusés et les connexions WebSocket existantes sont fermées.
+- **Notifications :** réception en temps réel, conservation en base, confidentialité et lecture.
+- **Favoris et administration :** ajout, suppression, absence de doublons, confidentialité, masquage, restauration et nettoyage après suppression physique.
+- **Chat :** création unique d'une conversation, persistance des messages, validation du texte, contrôle des participants, isolation des salles Socket.IO, reconnexion et conservation de l'historique. Les tests couvrent aussi les annonces vendues, masquées ou supprimées.
+
+## Vérification de l'application
+
+| Vérification | Résultat |
 | --- | --- |
-| npm test, backend historique | 84/84 au 14 décembre (dont 9 tests S3) |
-| npm test, branche backend de messagerie | 85 réussis annoncés par Danielle sur 145285a |
-| Authentification (check-auth.js) | 13/13, validation backend précédente |
-| Notifications (check-notifications.js) | 8/8, résultat confirmé également après intégration du chat |
-| Favoris et administration (check-wishlist-admin.js) | 14/14, validation backend précédente ; plusieurs scénarios repassés après fusion |
-| Changement de mot de passe | 13 vérifications réussies dans un test d'intégration, inclus dans la suite Node dédiée |
-| npm run test:chat | 12/12 selon le compteur Node après fusion ; aucun échec, aucun test ignoré |
-| Frontend | lint : 0 erreur, 0 avertissement ; build Vite réussi |
-| Docker intégré | API, MongoDB et frontend healthy ; /health via Nginx HTTP 200 |
-| Messagerie dans le navigateur | Échange aller-retour entre deux comptes ; accès par URL refusé à l'administrateur non participant |
-| GitHub Actions | Backend et frontend verts sur 5bf0500 ; vérifier la CI du commit de livraison incluant test:chat |
-| Bruno | 12/12 requêtes Integration finale sous Docker (validation antérieure) ; parcours de vente vérifié manuellement |
+| Lint React | 0 erreur, 0 avertissement (36 fichiers) |
+| Build Vite | Réussi, 2 289 modules transformés |
+| Docker | MongoDB, API et frontend healthy après reconstruction |
+| Health check via Nginx | HTTP 200 |
+| Chat entre deux comptes | Messages envoyés et reçus des deux côtés |
+| Confidentialité du chat | Accès refusé à un administrateur non participant |
+| Bruno | 12/12 requêtes du dossier Integration finale validées lors de la recette backend précédente |
 
-Les 35 scénarios historiques des scripts d'intégration s'ajoutent à la suite Node historique. Les 9 tests S3 et les vérifications internes du mot de passe ne doivent pas être recomptés. Il ne s'agit pas d'une mesure de couverture. Les essais UI ne sont pas comptés dans les tests automatisés. Aucun total de livraison n'est affirmé avant le dernier passage complet.
+Les essais dans le navigateur complètent les tests automatisés. L'ensemble des 36 requêtes Bruno historiques n'a pas été rejoué sous Docker. Le détail de la recette des interfaces et les vérifications mobiles non encore documentées se trouvent dans [frontend-validation.md](frontend-validation.md).
 
-## Couverture fonctionnelle et sécurité
+## Relancer les tests
 
-- S3 : injection d'opérateurs MongoDB, rôles, contrôle du vendeur, identifiants invalides, confidentialité des offres et données privées, protection des annonces vendues, accès anonyme interdit.
-- Authentification : JWT, refresh tokens, hachage bcrypt, rotation, révocation, profil, sessionVersion et déconnexion WebSocket après changement de mot de passe.
-- Chat : authentification, refus des identifiants invalides et de l'auto-conversation, création concurrente idempotente, accès limité aux participants, salles privées, identité de l'expéditeur, validation du texte, persistance, diffusion, historique/reconnexion, annonces vendues/masquées/supprimées et contrôles de session.
-- Frontend : [rapport de recette et limites](frontend-validation.md).
-
-## Reproduction
-
-Depuis la racine, avec Node 24, MongoDB disponible et .env local configuré :
+Avec Node.js 24, MongoDB de test disponible et les variables d'environnement locales configurées, depuis la racine du dépôt :
 
 ```powershell
 npm ci
@@ -44,16 +54,18 @@ npm run build
 cd ..
 ```
 
-Si MongoDB Docker est exposé sur 27018, avant les tests :
+Si MongoDB tourne dans Docker sur le port 27018, utiliser une base réservée aux tests :
 
 ```powershell
 $env:TEST_MONGO_URL = "mongodb://127.0.0.1:27018"
-$env:CHAT_TEST_MONGO_URL = "mongodb://127.0.0.1:27018"
-$env:MONGO_URL = "mongodb://127.0.0.1:27018/vinylmarket_final_validation"
+$env:CHAT_TEST_MONGO_URL = $env:TEST_MONGO_URL
+$env:MONGO_URL = "$env:TEST_MONGO_URL/vinylmarket_final_validation"
 $env:MONGO_URI = $env:MONGO_URL
 ```
 
-Utiliser une instance et une base réservées aux tests, jamais une base de production. Les tests de chat utilisent leur propre base temporaire.
+Exécuter les suites après avoir défini ces variables. Les tests de messagerie créent leur propre base temporaire. Ne pas utiliser une base de production.
+
+Enfin, pour contrôler le démarrage de l'application :
 
 ```powershell
 docker compose -f compose.yaml -f compose.frontend.yaml up -d --build --wait
@@ -61,17 +73,4 @@ docker compose -f compose.yaml -f compose.frontend.yaml ps
 curl.exe -i http://localhost:8080/health
 ```
 
-Swagger Docker : http://localhost:3001/api-docs/. La totalité des 36 requêtes Bruno historiques n'a pas été rejouée sous Docker. Les workflows exécutent désormais les suites backend, l'intégration et le chat, ainsi que l'audit, le lint et le build frontend. Vérifier leurs résultats dans GitHub Actions avant fusion. Aucun secret ni mot de passe administrateur n'est inclus dans ce rapport.
-
-## Validation finale du 17 décembre 2026
-
-- Tests Node : 85/85.
-- Authentification et sécurité : 13/13.
-- Notifications : 8/8.
-- Favoris et administration : 14/14.
-- Messagerie privée : 12/12.
-- Total cumulé : 132 tests et scénarios réussis.
-- Frontend : lint sans erreur ni avertissement, build réussi.
-- Aucun échec dans les suites exécutées.
-- GitHub Actions : validation après publication.
-
+Les workflows GitHub Actions exécutent les tests backend, les scripts d'intégration, les tests de messagerie, l'audit npm, le lint et le build frontend. Le résultat de la CI du dernier commit doit être vérifié avant fusion dans main.
