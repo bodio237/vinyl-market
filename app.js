@@ -1,6 +1,7 @@
-const express = require('express');
+﻿const express = require('express');
 const swaggerUi = require('swagger-ui-express');
 const openapi = require('./docs/openapi');
+require('./docs/chat.openapi').registerChatDocs(openapi);
 
 const authRoutes = require('./routes/auth.routes');
 const recordRoutes = require('./routes/record.routes');
@@ -41,6 +42,8 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/wishlist', require('./routes/wishlist.routes'));
 
 app.use('/api/admin', require('./routes/admin.routes'));
+
+app.use('/api/chats', require('./routes/chat.routes'));
 
 app.use(notFound);
 app.use(errorHandler);

@@ -2,6 +2,7 @@
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const User = require('../models/user.model');
+const { registerChatHandlers } = require('./chat.socket');
 
 function userRoom(userId) {
     return `user:${userId}`;
@@ -47,6 +48,7 @@ function initSockets(server) {
 
             socket.data.userId = user._id.toString();
             socket.data.role = user.role;
+            socket.data.sessionVersion = user.sessionVersion ?? 0;
             socket.data.expiresAt = decoded.exp * 1000;
 
             next();
@@ -72,6 +74,8 @@ function initSockets(server) {
         socket.on('disconnect', () => {
             clearTimeout(timer);
         });
+
+        registerChatHandlers(socket);
 
         socket.emit('session:ready', {
             userId: socket.data.userId
