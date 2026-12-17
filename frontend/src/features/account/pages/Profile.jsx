@@ -1,6 +1,6 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { UserRound, LockKeyhole, Heart, Bell } from 'lucide-react'
+import { UserRound, LockKeyhole, Heart, Bell, List, Handshake, MessageCircle } from 'lucide-react'
 import { useAuth } from '../AuthContext'
 import '../account.css'
 
@@ -112,6 +112,19 @@ export default function Profile() {
           user={user}
           onSave={save}
         />
+      </div>
+
+      <div className="account-panel account-shortcuts">
+        <h2>Mes achats et ventes</h2>
+        <Link to="/mes-annonces">
+          <List size={20} /> Mes annonces
+        </Link>
+        <Link to="/offres">
+          <Handshake size={20} /> Mes offres
+        </Link>
+        <Link to="/messagerie">
+          <MessageCircle size={20} /> Ma messagerie
+        </Link>
       </div>
 
       <div className="account-panel account-shortcuts">

@@ -111,3 +111,25 @@
     align-items: flex-start;
     gap: 0.35rem;
 }
+
+/* Phase 14.4.1: keep catalogue filters compact on phones. */
+.vm-filter-toggle { display: none; }
+.vm-filter-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; grid-column: 1 / -1; }
+@media (max-width: 700px) {
+  .vm-catalogue-layout { gap: 16px; }
+  .vm-filters { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 10px 12px; }
+  .vm-filters h2 { display: none; }
+  .vm-filter-toggle {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px;
+    border: 0; padding: 6px 2px; color: var(--ink); background: transparent;
+    font-size: .94rem; font-weight: 700; text-align: left;
+  }
+  .vm-filter-toggle span { flex: 1; }
+  .vm-filter-toggle svg { flex-shrink: 0; }
+  .vm-filters-open .vm-filter-toggle svg:last-child { transform: rotate(180deg); }
+  .vm-filters:not(.vm-filters-open) .vm-filter-fields { display: none; }
+  .vm-filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 2px 6px; }
+}
+@media (max-width: 420px) {
+  .vm-filter-fields { grid-template-columns: minmax(0, 1fr); }
+}
