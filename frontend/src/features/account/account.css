@@ -1,0 +1,236 @@
+﻿.account-shell {
+  display: grid;
+  place-items: center;
+  padding: 28px 0;
+}
+
+.account-card {
+  width: min(100%, 470px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(24px, 5vw, 42px);
+  box-shadow: 0 12px 40px #24231f08;
+}
+
+.account-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 850;
+  margin-bottom: 30px;
+}
+
+.account-brand svg {
+  color: var(--accent);
+}
+
+.account-card h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  letter-spacing: -.04em;
+  margin: 12px 0;
+}
+
+.account-intro {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+.account-form {
+  display: grid;
+  gap: 19px;
+}
+
+.account-form label {
+  display: grid;
+  gap: 8px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.account-form input {
+  width: 100%;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 13px 14px;
+  font-weight: 400;
+  font-size: .95rem;
+}
+
+.account-password {
+  position: relative;
+}
+
+.account-password input {
+  padding-right: 47px;
+}
+
+.account-password button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px;
+}
+
+.account-form .button {
+  width: 100%;
+  margin-top: 5px;
+  min-height: 46px;
+}
+
+.account-form button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.account-error {
+  border: 1px solid #e8bbb1;
+  background: #fff0ec;
+  color: #962e20;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: .88rem;
+}
+
+.account-switch {
+  margin: 25px 0 0;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.account-link {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.account-link:hover {
+  text-decoration: underline;
+}
+
+.account-success {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  justify-items: center;
+}
+
+.account-success > svg {
+  color: #42644e;
+}
+
+@media (max-width: 600px) {
+  .account-shell {
+    padding: 4px 0;
+  }
+
+  .account-card {
+    border-radius: 16px;
+  }
+}
+
+.account-area {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.account-area > h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 14px 0;
+  letter-spacing: -.04em;
+}
+
+.account-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 32px);
+  margin-bottom: 20px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-identity h2 {
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e9e1d1;
+  color: var(--accent);
+}
+
+.account-shortcuts {
+  display: grid;
+  gap: 10px;
+}
+
+.account-shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.account-shortcuts a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.account-notice {
+  background: #edf5ed;
+  border: 1px solid #b6d2b8;
+  color: #35583e;
+  padding: 12px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+}
+
+.nav-account-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 4px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.nav-account-button:hover {
+  color: var(--accent);
+}

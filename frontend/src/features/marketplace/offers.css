@@ -1,0 +1,30 @@
+.vm-offers { max-width: 1120px; margin: 0 auto; padding: 32px 0 56px; }
+.vm-offer-panel { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 20px; margin: 14px 0; min-width: 0; overflow-wrap: anywhere; }
+.vm-offer-panel h2 { font-size: 1.15rem; margin: 8px 0; }
+.vm-offer-panel p { margin: 8px 0 16px; }
+.vm-offer-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 14px 0; }
+.vm-offer-form label { display: grid; gap: 7px; flex: 1; min-width: 140px; font-size: .9rem; font-weight: 650; }
+.vm-offer-form input { width: 100%; padding: 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; color: var(--ink); font: inherit; }
+.vm-offer-tabs,.vm-offer-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.vm-offer-card { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 16px; }
+.vm-offer-confirm { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: 12px; }
+.vm-offer-status { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 20px; padding: 6px 12px; background: #e9e1d1; color: #59451d; }
+.vm-offer-status.status-accepted,.vm-offer-success { color: #23563b; }
+.vm-offer-status.status-accepted { background: #e3f0e5; }
+.vm-offer-status.status-rejected { color: #8d3525; background: #f3e2dd; }
+.vm-offers button:disabled,.vm-offer-panel button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 600px) { .vm-offer-card { grid-template-columns: minmax(0,1fr); } .vm-offer-form { align-items: stretch; flex-direction: column; } }
+
+/* Phase 13.11: responsive marketplace */
+.vm-offer-card > * { min-width: 0; }
+.vm-offer-form input { min-width: 0; }
+@media (max-width: 600px) {
+  .vm-offers { padding-block: 12px 32px; }
+  .vm-offer-panel { padding: 16px; }
+  .vm-offer-form label { min-width: 0; width: 100%; }
+  .vm-offer-form input { font-size: 1rem; min-height: 44px; }
+  .vm-offer-form .button, .vm-offer-tabs .button, .vm-offer-actions .button { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .vm-offer-tabs .button, .vm-offer-actions .button { flex: 1 1 100%; }
+}
