@@ -1,6 +1,6 @@
 # Proposition de contrat API — chat privé (S4)
 
-Statut : proposition à valider avec Danielle avant la fusion de feature/chat-frontend et feature/chat-backend. L'interface est conçue pour ce contrat ; elle ne contient ni données fictives ni backend de secours.
+**Document historique, 16 décembre 2026.** Cette proposition a précédé le développement du backend. Le chat est maintenant intégré sur cc8e262 ; les [conventions API actuelles](api-contract.md#messagerie-privée-contrat-implémenté), la [documentation backend](chat-backend.md) et Swagger font foi. Les formulations ci-dessous sont conservées pour retracer la conception initiale.
 
 ## Modèle proposé
 

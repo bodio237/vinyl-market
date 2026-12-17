@@ -1,14 +1,31 @@
 # VinylMarket
 
-Marketplace de vinyles développée dans le cadre du projet Node.js de l'ISEN Nantes. L'API permet de publier des annonces, rechercher des disques et conclure une vente par acceptation d'une offre. L'interface graphique est la prochaine étape.
+Marketplace de vinyles développée dans le cadre du projet Node.js de l'ISEN Nantes. L'application réunit une API REST Express/MongoDB et une interface React responsive : catalogue, annonces, offres, compte, favoris, notifications, administration et messagerie privée en temps réel. Une vente est conclue par acceptation d'une offre ; aucun paiement en ligne n'est implémenté.
 
 ## Équipe
 
 | Partie | Contribution principale |
 | --- | --- |
-| Pricilia Bodio (A) | Catalogue, recherche, offres et ventes, médias, Docker, tests métier et documentation API |
-| Danielle Keune (B) | Comptes, profil, JWT et refresh tokens, WebSockets, notifications, favoris et administration |
+| Pricilia Bodio (A) | Catalogue, recherche, offres et ventes, médias, Docker, tests métier, frontend marketplace, intégration frontend et interface de messagerie |
+| Danielle Keune (B) | Comptes, profil, JWT et refresh tokens, WebSockets, notifications, favoris, administration, frontend compte, backend de messagerie et tests de sécurité |
 | Commun | Architecture, intégration, tests, documentation et CI |
+
+## Démarrage rapide avec Docker (application complète)
+
+Depuis la racine, avec Docker Desktop démarré :
+
+~~~powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+~~~
+
+Configurer le secret JWT dans .env comme indiqué ci-dessous. Puis :
+
+~~~powershell
+docker compose -f compose.yaml -f compose.frontend.yaml up -d --build --wait
+docker compose -f compose.yaml -f compose.frontend.yaml exec api node scripts/seed.js --demo
+~~~
+
+Ouvrir http://localhost:8080. API directe : http://localhost:3001 ; Swagger : http://localhost:3001/api-docs/ ; MongoDB : 127.0.0.1:27018. Les volumes existants sont conservés. [Guide Docker complet](docs/docker-frontend.md).
 
 ## Démarrage local
 
@@ -28,6 +45,16 @@ npm run dev
 ~~~
 
 API : http://localhost:3000 ; Swagger : http://localhost:3000/api-docs/ ; santé : GET /health.
+
+Dans un deuxième terminal, depuis la racine :
+
+~~~powershell
+cd frontend
+npm ci
+npm run dev -- --port 5173 --strictPort
+~~~
+
+Ouvrir http://localhost:5173. Vite transmet les appels API et Socket.IO au backend local.
 
 ### Comptes de démonstration
 
@@ -60,13 +87,14 @@ Les opérations privées utilisent Authorization: Bearer suivi du token d'accès
 
 | Domaine | Méthodes et chemins |
 | --- | --- |
-| Authentification | POST /api/auth/register, /login, /refresh, /logout ; GET et PATCH /api/auth/me |
+| Authentification | POST /api/auth/register, /login, /refresh, /logout ; GET et PATCH /api/auth/me ; PATCH /api/auth/password |
 | Catalogue | GET et POST /api/records ; GET /api/records/mine ; GET, PATCH et DELETE /api/records/:id |
 | Offres | POST /api/records/:id/offers ; GET /api/offers/sent et /received ; PATCH /api/offers/:id/accept et /reject |
 | Médias | POST /api/records/:id/cover ; GET /uploads/:filename |
 | Notifications | GET /api/notifications ; PATCH /api/notifications/read-all et /:id/read |
 | Favoris | GET /api/wishlist ; POST et DELETE /api/wishlist/:recordId |
 | Administration | GET /api/admin/records ; PATCH /api/admin/records/:id/hide et /unhide |
+| Messagerie privée | POST et GET /api/chats ; GET /api/chats/:id ; GET et POST /api/chats/:id/messages |
 
 Recherche : search (titre/artiste), fullText (titre/artiste/description), genre, condition, year, status, minPrice et maxPrice ; filtres cumulables, pagination et tri. search et fullText ne se combinent pas. Les réponses de liste fournissent les en-têtes X-Total-Count, X-Page, X-Limit et X-Total-Pages.
 
@@ -81,44 +109,40 @@ Express 5, Mongoose 9, MongoDB, Socket.IO et JWT. Le serveur initialise la base 
 - Les notifications persistantes utilisent le bus d'événements V1 et les salles Socket.IO privées. Ce bus est local au processus ; il ne constitue pas une file durable.
 - Les pochettes JPG/PNG/WebP sont limitées à 5 Mio et vérifiées côté serveur. Un réencodage complet n'est pas implémenté.
 
-Voir [les décisions d'intégration](docs/integration-decisions.md). L’ERD V4 représente les cinq collections finales et le sous-document Offer. La V3 est conservée comme historique.
+- La messagerie utilise Chat et Message : conversation unique par triplet annonce/acheteur/vendeur, accès aux seuls participants, envoi REST puis diffusion privée Socket.IO. Les conversations existantes restent consultables après vente, masquage ou suppression ; le masquage ou la suppression bloque l'envoi. Le changement de mot de passe invalide les anciennes sessions et déconnecte les sockets de l'utilisateur.
+
+Voir [les décisions d'intégration](docs/integration-decisions.md) et [l'architecture frontend](docs/frontend-contract.md). L'ERD V6 représente les sept collections et le sous-document Offer. Les versions antérieures sont conservées comme historique.
 
 ## Tests et validation
 
+Depuis la racine, avec MongoDB de développement ou de test disponible :
+
 ~~~powershell
 npm test
-node --env-file=.env scripts/check-notifications.js
-node --env-file=.env scripts/check-wishlist-admin.js
+npm run test:integration
+npm run test:chat
+cd frontend
+npm ci
+npm run lint
+npm run build
+cd ..
 ~~~
 
-Les tests utilisent des bases temporaires ; TEST_MONGO_URL permet de configurer l'instance MongoDB pour les tests qui la prennent en charge. Derniers résultats : 84 tests Node et 35 scénarios complémentaires (119 au total). Voir [le rapport](docs/tests.md). La CI GitHub Actions a réussi sur le commit `b962614`.
+Pour MongoDB Docker sur le port 27018, définir TEST_MONGO_URL et CHAT_TEST_MONGO_URL sur mongodb://127.0.0.1:27018 et MONGO_URL/MONGO_URI sur une base de test dédiée avant les tests. Ne jamais utiliser une base de production.
+
+La branche intégrée a passé les 12 tests Node du chat, le lint et le build React ; les trois conteneurs sont healthy et GET /health répond 200 via Nginx. Les échanges acheteur/vendeur et le refus d'accès d'un administrateur non participant ont été observés dans le navigateur. Le [rapport de tests](docs/tests.md) distingue les résultats historiques et les vérifications de la version intégrée ; la CI de livraison doit être contrôlée après publication.
 
 La collection Bruno contient les scénarios initiaux et un dossier d'intégration. Utiliser l'environnement Local (3000) ou Docker (3001). Les parcours qui modifient une annonce nécessitent des données de test ; exécuter les requêtes dans l'ordre indiqué, pas toutes indistinctement.
 
 ## Livrables
 
-- API, code source et tests : ce dépôt.
+- API, code source frontend et backend, tests : ce dépôt.
 - Swagger : /api-docs/ et /api-docs.json.
 - [Contrat API](docs/api-contract.md), [décisions d'intégration](docs/integration-decisions.md), [rapport de tests](docs/tests.md).
-- ERD définitif : [V4 PDF](docs/erd-v4.pdf), [SVG](docs/erd-v4.svg) et [Draw.io](docs/erd-v4.drawio).
+- [Architecture frontend](docs/frontend-contract.md), [validation frontend](docs/frontend-validation.md) et [guide Docker](docs/docker-frontend.md).
+- [Backend de messagerie](docs/chat-backend.md) et [contrat chat initial (historique)](docs/chat-api-proposition.md).
+- ERD V6 : [PDF](docs/erd-v6.pdf), [SVG](docs/erd-v6.svg), [Draw.io](docs/erd-v6.drawio), [description du modèle](docs/erd.md).
 
-<!-- final-validation-s3:start -->
-## Validation finale du backend (S3)
+## Limites et sécurité
 
-- [ERD V4 PDF](docs/erd-v4.pdf), [SVG](docs/erd-v4.svg), [Draw.io](docs/erd-v4.drawio) et [description](docs/erd.md).
-- [Rapport des tests](docs/tests.md) : 84 tests automatisés réussis, dont 9 spécifiques au cours S3, et 35 scénarios complémentaires réussis (119 au total cumulé).
-- Docker healthy, Swagger HTTP 200, CI réussie (commit `b962614`) ; Bruno Docker : 12/12 requêtes du dossier Integration finale, parcours de vente vérifié manuellement.
-
-Nous avons choisi les JWT transmis dans l'en-tête Authorization plutôt que les sessions côté serveur. Le middleware authenticate identifie l'utilisateur et les services contrôlent les droits et les champs autorisés. Les refresh tokens sont hachés, renouvelés et révocables.
-<!-- final-validation-s3:end -->
-
-### Modification du mot de passe
-
-Un utilisateur authentifie peut modifier son mot
-de passe via PATCH /api/auth/password en fournissant
-currentPassword et newPassword.
-
-Apres succes (HTTP 204), il doit se reconnecter.
-Les anciens tokens ne sont plus valides.
-
-La fonctionnalite est documentee dans Swagger.
+Le projet est destiné à une démonstration locale. L'historique du chat n'est pas paginé ; pas de pièces jointes, modification ou suppression de messages, accusés de lecture ni paiement en ligne. Socket.IO et le bus d'événements fonctionnent dans un processus serveur unique. Un événement temps réel manqué est récupérable via l'API REST. Le déploiement public exigerait notamment HTTPS, des secrets distincts, une politique d'exposition des ports et une stratégie de sauvegarde.

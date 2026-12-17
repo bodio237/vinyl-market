@@ -7,6 +7,7 @@ Pricilia :
 - Recherche et filtres
 - Offres et ventes
 - Upload, Docker et tests metier
+- Frontend marketplace, integration et interface du chat
 
 Danielle :
 - Comptes utilisateurs
@@ -14,6 +15,7 @@ Danielle :
 - Notifications et WebSockets
 - Wishlist
 - Administration et CI
+- Frontend compte et backend de messagerie privée
 
 ## API
 
@@ -145,3 +147,23 @@ Le frontend doit supprimer les anciens tokens et
 rediriger l'utilisateur vers la page de connexion.
 
 Les requetes deja en cours ne sont pas annulees.
+
+## Messagerie privée (contrat implémenté)
+
+Toutes les opérations exigent un JWT valide. Les deux participants sont les seuls à pouvoir consulter ou rejoindre la conversation, sans dérogation administrateur.
+
+| Méthode | Route | Corps | Résultat nominal |
+| --- | --- | --- | --- |
+| POST | /api/chats | { recordId } | 201 nouveau, 200 existant ; ChatDTO |
+| GET | /api/chats | — | 200 ChatDTO[] |
+| GET | /api/chats/:id | — | 200 ChatDTO |
+| GET | /api/chats/:id/messages | — | 200 MessageDTO[] |
+| POST | /api/chats/:id/messages | { text } | 201 MessageDTO |
+
+Les réponses sont directes, sans enveloppe. ChatDTO contient _id, record (_id, title, artist), buyer et seller (_id, username), canSend, lastMessage, createdAt et updatedAt. MessageDTO contient _id, chat, from, text et createdAt. Le serveur fixe le vendeur et l'expéditeur ; les corps d'écriture acceptent exactement le champ prévu. Les identifiants sont des ObjectId hexadécimaux. Le texte brut est nettoyé par trim, non vide et limité à 2 000 unités UTF-16. Les requêtes d'écriture sont limitées à 60 par minute et par utilisateur (429).
+
+Une conversation est unique par triplet (record, buyer, seller). Une nouvelle conversation exige une annonce disponible et visible et un acheteur différent du vendeur. Le POST répété restitue la conversation existante. Un accès tiers ou une conversation introuvable renvoie 404 ; une session invalide 401 ; les entrées invalides 400 ; auto-conversation, annonce indisponible ou envoi bloqué 409. Après vente, les conversations existantes restent ouvertes ; après masquage ou suppression, l'historique est conservé en lecture seule.
+
+Socket.IO : handshake auth.token ; join_room(chatId, ack), leave_room(chatId). Après persistance de la requête POST, new_message(MessageDTO) est diffusé dans la salle chat:<id>, réservée aux participants authentifiés. La validité de session est contrôlée lors de l'abonnement et de la diffusion. Le frontend rejoint à nouveau la salle après reconnexion et recharge l'historique ; déduplication par _id. Les salles utilisateur des notifications restent indépendantes.
+
+Voir [chat-backend.md](chat-backend.md) et Swagger (docs/chat.openapi.js). La [proposition initiale](chat-api-proposition.md) est conservée uniquement à titre historique.

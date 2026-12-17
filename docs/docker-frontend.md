@@ -56,7 +56,7 @@ curl.exe -i "http://127.0.0.1:8080/socket.io/?EIO=4&transport=polling"
 
 Résultats attendus : santé 200 JSON, catalogue 200 HTML, API catalogue 200 JSON, route inexistante 404 JSON, handshake Engine.IO 200. Le handshake seul ne valide pas les événements authentifiés.
 
-Lors de la validation du 16 décembre 2026, les trois conteneurs étaient healthy, la santé HTTP 200 et le parcours de connexion, les annonces, favoris, offres, profil, notifications et administration ont été vérifiés dans le navigateur. Les tests de notification temps réel et de confidentialité réussissent également dans la suite automatisée du backend. Voir le [rapport des tests](tests.md). Le 17 décembre, la reconstruction Docker après amélioration responsive a également réussi et les trois services étaient healthy ; voir [la validation frontend](frontend-validation.md). Le frontend du chat est présent sur feature/chat-frontend mais son service backend n’est pas encore raccordé ; le message d’indisponibilité est donc attendu sur cette branche à ce stade.
+Lors de la validation du 16 décembre 2026, les trois conteneurs étaient healthy, la santé HTTP 200 et le parcours de connexion, les annonces, favoris, offres, profil, notifications et administration ont été vérifiés dans le navigateur. Les tests de notification temps réel et de confidentialité réussissent également dans la suite automatisée du backend. Voir le [rapport des tests](tests.md). Le 17 décembre, la reconstruction Docker après amélioration responsive a également réussi et les trois services étaient healthy ; voir [la validation frontend](frontend-validation.md). Après fusion sur integration/chat-final, les trois services ont de nouveau été déclarés healthy ; /health via Nginx a répondu 200, et le chat a été vérifié entre deux comptes distincts.
 
 ## Rebuild et dépannage
 
@@ -85,4 +85,4 @@ Ne pas utiliser down -v pour conserver les données. Ne pas déployer cette conf
 
 ## Intégration continue
 
-Le workflow Frontend CI installe les dépendances verrouillées avec Node.js 24, lance le lint et construit le bundle. Le workflow Backend CI vérifie les suites Node.js et les scripts d'intégration. Les deux workflows ont réussi sur le commit d’intégration 5bf0500. Le statut CI du commit 87f9ceb reste à vérifier sur GitHub Actions. Ils ne remplacent pas les essais de l'application dans le navigateur ni la configuration d'un environnement de production.
+Le workflow Frontend CI installe les dépendances verrouillées avec Node.js 24, lance le lint et construit le bundle. Le workflow Backend CI vérifie les suites Node.js, les scripts d'intégration, le chat et l'audit npm. Les deux workflows ont réussi sur le commit d’intégration 5bf0500. Vérifier les deux workflows du commit de livraison après publication. Ils ne remplacent pas les essais de l'application dans le navigateur ni la configuration d'un environnement de production.

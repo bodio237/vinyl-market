@@ -20,6 +20,7 @@ jobs:
           --health-retries 10
     env:
       TEST_MONGO_URL: mongodb://127.0.0.1:27017
+      CHAT_TEST_MONGO_URL: mongodb://127.0.0.1:27017
       MONGO_URL: mongodb://127.0.0.1:27017/vinylmarket_ci
       MONGO_URI: mongodb://127.0.0.1:27017/vinylmarket_ci
       JWT_SECRET: ci-only-not-a-production-secret-vinylmarket-2026
@@ -33,4 +34,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run test:integration
+      - name: Private chat integration tests
+        run: npm run test:chat
       - run: npm audit --audit-level=high

@@ -1,6 +1,6 @@
 # VinylMarket — Architecture et contrat frontend
 
-État au 17 décembre 2026, après l'intégration des modules marketplace et compte et les améliorations responsive. Le module de messagerie privée est préparé côté frontend ; son backend et ses tests d'intégration restent à raccorder. Les modules partagent le même accès API, le contexte d'authentification, les styles et la navigation.
+État au 17 décembre 2026, après l'intégration des modules marketplace et compte et les améliorations responsive. La messagerie privée est raccordée au backend sur integration/chat-final (cc8e262). Les modules partagent le même accès API, le contexte d'authentification, les styles et la navigation.
 
 ## Organisation
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | frontend/src/features/marketplace/ | Partie A : accueil, catalogue, filtres, fiches, annonces, upload et offres |
 | frontend/src/features/account/ | Partie B : inscription, connexion, profil, mot de passe, favoris, notifications, administration |
-| frontend/src/features/chat/ | Interface et adaptateur API du chat privé ; intégration backend en attente |
+| frontend/src/features/chat/ | Interface et adaptateur API du chat privé intégré |
 | routes.jsx dans chaque module | Déclarations des routes du module |
 | frontend/src/components/Layout.jsx | Navigation partagée, adaptée à la session et au rôle |
 | frontend/src/styles/ | Thème et styles communs |
@@ -51,7 +51,7 @@ La navigation desktop conserve les liens de compte et de marketplace. À partir 
 | /connexion, /inscription, /profil, /profil/mot-de-passe | Authentification et profil |
 | /favoris, /notifications | Données de compte |
 | /administration | Modération (administrateur) |
-| /messagerie, /messagerie/:id | Liste des échanges et conversation (frontend préparé) |
+| /messagerie, /messagerie/:id | Liste des échanges et conversation |
 
 Les changements de Layout, des providers, des routes, du client API et de la feuille de style commune doivent être coordonnés par le binôme.
 
@@ -59,9 +59,9 @@ Les changements de Layout, des providers, des routes, du client API et de la feu
 
 La branche feature/chat-frontend ajoute ChatPage, ContactSellerButton, useChatRoom, chat.api.js, routes et CSS du chat. La fiche du vinyle disponible propose de contacter le vendeur ; l'accès à la conversation nécessite une session authentifiée. L'interface gère les états de chargement, l'absence de conversation et l'indisponibilité du service. Les messages ne sont pas simulés.
 
-Le [contrat API proposé](chat-api-proposition.md) décrit les routes REST, les données attendues, la vérification d'appartenance, les salles Socket.IO et l'événement new_message. Il ne constitue pas encore le contrat serveur définitif. Le frontend prévoit une connexion socket dédiée pendant l'ouverture d'une conversation, sans modifier la connexion des notifications. Le comportement réel de la reconnexion, de la réception privée, de la persistance et de la déduplication sera vérifié lors de l'intégration.
+Le [contrat implémenté](api-contract.md#messagerie-privée-contrat-implémenté) et la [documentation backend](chat-backend.md) décrivent les cinq routes REST et les salles Socket.IO privées. Le frontend ouvre une connexion socket dédiée pendant l'ouverture d'une conversation, sans modifier celle des notifications. Après reconnexion, il rejoint la salle et recharge l'historique ; les messages sont dédupliqués par _id. La liste peut être rechargée manuellement pour découvrir une nouvelle conversation. Les tests intégrés et la recette à deux comptes sont décrits dans frontend-validation.md.
 
-Le backend doit contrôler l'identité de l'expéditeur et l'appartenance à la conversation, indépendamment des contrôles visuels. Le contenu des messages est rendu comme texte, sans HTML injecté.
+Le backend contrôle l'identité de l'expéditeur et l'appartenance à la conversation, indépendamment des contrôles visuels. Le contenu des messages est rendu comme texte, sans HTML injecté.
 
 ## Développement et validation
 
@@ -80,3 +80,5 @@ Les tests backend continuent d'être exécutés depuis la racine, selon le [rapp
 ## Historique de l'intégration
 
 La base commune a été initialisée sur integration/frontend, puis les modules ont été développés sur feature/frontend-marketplace et feature/frontend-account. L'intégration des modules et de l'authentification, la configuration Docker/CI et le raccordement des favoris ont été regroupés dans integration/frontend-auth. Le commit de fusion 5bf0500 a passé la CI backend et frontend. La branche de finition feature/chat-frontend contient le commit 2790af5 (interface de chat et contrat proposé), puis 87f9ceb (navigation, filtres responsive et raccourcis). Les vérifications locales du 17 décembre sont détaillées dans [la validation frontend](frontend-validation.md).
+
+La fusion finale cc8e262 réunit feature/chat-frontend et feature/chat-backend (145285a). L'interface et le backend sont raccordés sans modifier les fonctionnalités de compte et de marketplace.
