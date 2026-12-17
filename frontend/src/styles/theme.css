@@ -60,7 +60,7 @@ h1, h2, p { margin-top: 0; }
 @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .feature-grid { grid-template-columns: 1fr; } .container { width: calc(100% - 32px); } .nav { gap: 12px; } .hero-art { min-height: 260px; } }
 
 /* Phase 14.4.1: compact navigation on smaller screens. */
-.nav-menu-toggle, .nav a.nav-mobile-shortcut { display: none; }
+.nav-menu-toggle { display: none; }
 @media (max-width: 1050px) {
   .header-inner { min-height: 66px; padding-block: 10px; gap: 12px; }
   .nav-menu-toggle {
