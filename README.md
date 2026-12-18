@@ -16,6 +16,27 @@ VinylMarket est un site de vente de vinyles entre particuliers. Un utilisateur p
 
 L'interface s'adapte aux écrans mobiles. Les annonces et les offres sont enregistrées dans MongoDB, de même que les conversations et les messages.
 
+## Fonctionnalités supplémentaires
+
+Au-delà des fonctionnalités obligatoires, nous avons intégré plusieurs améliorations :
+
+- Authentification par JWT avec renouvellement et rotation des refresh tokens.
+- Invalidation des anciennes sessions lors d'un changement de mot de passe.
+- Recherche full-text avec indexation MongoDB, filtres cumulables par genre, état, année, prix et statut, tri et pagination côté serveur.
+- Upload des pochettes avec contrôle du format et de la taille des fichiers.
+- Favoris, notifications en temps réel et modération des annonces.
+- Messagerie privée avec historique persistant et contrôle d'accès aux conversations.
+- Sécurisation de l'API avec Helmet, limitation des requêtes et validation des données.
+- Documentation Swagger et collections Bruno pour tester les endpoints.
+- Tests automatisés et intégration continue avec GitHub Actions.
+- Conteneurisation de l'application complète avec Docker Compose.
+
+## Tests en réseau local
+
+Nous avons également testé VinylMarket depuis deux ordinateurs connectés au même réseau Wi-Fi. L'un héberge les conteneurs Docker et l'autre accède à l'application via son adresse IP locale.
+
+Cette configuration nous a permis de vérifier les interactions entre acheteurs et vendeurs, notamment les offres, les notifications et la messagerie en temps réel, avec une base de données commune.
+
 ## Lancer le projet
 
 ### Avec Docker
